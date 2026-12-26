@@ -48,7 +48,7 @@ SOURCE: First 3 sessions of {speaker}'s historical conversation (Ca).
 CONVERSATION LOG:
 {ca_text}
 
-Extract 12 to 20 concise, non-redundant flat memory items and 3 to 5 brief style notes for {speaker}.
+Extract up to 10 concise, non-redundant flat memory items (fixed cap: 10) and 3 brief style notes (fixed cap: 3) for {speaker}.
 Return JSON only."""
 
 

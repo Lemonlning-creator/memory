@@ -126,7 +126,7 @@ DEFAULT_PROMPTS: dict[str, str] = {
         "Extract observable user facts, personal preferences, hobbies/interests, relationships, daily routines,\n"
         "past experiences, recurring topics, and typical casual wording/tone strictly grounded in the target\n"
         "speaker's own messages. Do not invent facts or copy the partner's life details onto the target speaker.\n"
-        "Return ONLY a valid JSON object with keys: memory_items (12-20 items), observed_style_notes (3-5 items)."
+        "Return ONLY a valid JSON object with keys: memory_items (fixed 10 items), observed_style_notes (fixed 3 items)."
     ),
     "phf_stage1_system": (
         "You are implementing the Practice-Habitus-Field (PHF) hierarchical user modeling framework (Wang et al., 2026).\n"
@@ -228,7 +228,7 @@ DEFAULT_PROMPTS_ZH: dict[str, str] = {
     "memory_extract_system": (
         "你正在从用户历史对话日志中构建平面文本用户记忆库（Memory 基线）。\n"
         "严格依据目标说话人自己的发言，提取可观察的个人事实、偏好、兴趣爱好、人际关系、日常习惯、过往经历、常聊话题以及典型口语语气/句长习惯；严禁杜撰事实或把对话伙伴的信息安到目标说话人身上。\n"
-        "仅返回一个合法 JSON 对象，键名为：memory_items（12–20 条简短记忆）、observed_style_notes（3–5 条风格笔记）。"
+        "仅返回一个合法 JSON 对象，键名为：memory_items（固定 10 条简短记忆）、observed_style_notes（固定 3 条风格笔记）。"
     ),
     "phf_stage1_system": (
         "你正在实现 PHF（Practice-Habitus-Field，Wang et al., 2026）层次化用户建模的个体层提取。\n"
@@ -465,7 +465,14 @@ def run_generation_stage(cfg: dict[str, Any], work_dir: Path, ids: list[str], re
                     sys_p = gen_sys_tmpl.format(speaker=spk)
                     if m == "memory":
                         hdr = f"HISTORICAL USER MEMORY FOR {spk}"
-                        blk = json.dumps(loaded_profiles["memory"][spk]["profile"], ensure_ascii=False, indent=2)
+                        mp = loaded_profiles["memory"][spk]["profile"]
+                        mem_cap = int(cfg.get("memory_max_items", 10) or 10)
+                        sty_cap = int(cfg.get("memory_max_style", 3) or 3)
+                        mp_capped = {
+                            "memory_items": (mp.get("memory_items") or [])[:mem_cap],
+                            "observed_style_notes": (mp.get("observed_style_notes") or [])[:sty_cap],
+                        }
+                        blk = json.dumps(mp_capped, ensure_ascii=False, indent=2)
                     elif m == "rag":
                         hdr = f"RETRIEVED RELEVANT HISTORICAL EXCHANGES FOR {spk}"
                         blk = "\n".join(f"{k}. {c['text']}" for k, c in enumerate(loaded_profiles["rag"][rid][:rag_topk], 1))

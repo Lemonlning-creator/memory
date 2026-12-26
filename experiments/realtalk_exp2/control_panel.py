@@ -67,6 +67,8 @@ def _build_presets(pbank: dict[str, str]) -> dict[str, dict[str, Any]]:
         "rag_topk": 3,
         "aum_budget": 3,
         "phf_topk": 2,
+        "memory_max_items": 10,
+        "memory_max_style": 3,
         "rebuild_profiles": False,
         "rebuild_retrieval": False,
         "max_cb_turns": 0,
