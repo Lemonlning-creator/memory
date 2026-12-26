@@ -41,6 +41,7 @@ cd realtalk-exp2-clean
     ├── .env.example                             # API 密钥环境变量模板（复制为 .env 后填写，切勿提交）
     ├── control_panel.py                         # 【可视化控制台】Web 界面（超参/top-k/提示词编辑/实时日志/结果表）
     ├── run_experiment_from_config.py            # 【配置驱动统一运行器】CLI 接收 JSON 配置跑生成+评测+汇总
+    ├── ca3_calibrated_5baselines/               # 【独立隔离版：CA3 去正向偏置 + 3+1/1/1/1 全量 519（含独立 README）】
     ├── ours_v9_ruleab/                          # 【原版 Ours：V9 + Rule A+B】
     │   ├── actor_replay.py                      #   Actor + Rule A+B 重放脚本（复现论文 Ours 行）
     │   ├── judge_arm.py                         #   统一 paper-align GPT Judge 评分脚本

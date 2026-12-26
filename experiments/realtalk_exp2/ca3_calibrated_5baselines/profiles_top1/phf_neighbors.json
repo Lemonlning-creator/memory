@@ -1,0 +1,62 @@
+{
+  "Emi": [
+    {
+      "speaker": "Kevin",
+      "cosine": 0.9052
+    }
+  ],
+  "Nicolas": [
+    {
+      "speaker": "Kevin",
+      "cosine": 0.8415
+    }
+  ],
+  "Kevin": [
+    {
+      "speaker": "Emi",
+      "cosine": 0.9052
+    }
+  ],
+  "Akib": [
+    {
+      "speaker": "Kevin",
+      "cosine": 0.8883
+    }
+  ],
+  "Muhhamed": [
+    {
+      "speaker": "Paola",
+      "cosine": 0.8603
+    }
+  ],
+  "Nebraas": [
+    {
+      "speaker": "Emi",
+      "cosine": 0.87
+    }
+  ],
+  "Paola": [
+    {
+      "speaker": "Emi",
+      "cosine": 0.8637
+    }
+  ],
+  "Vanessa": [
+    {
+      "speaker": "Emi",
+      "cosine": 0.875
+    }
+  ],
+  "elise": [
+    {
+      "speaker": "Kevin",
+      "cosine": 0.855
+    }
+  ],
+  "Fahim Khan": [
+    {
+      "speaker": "Kevin",
+      "cosine": 0.8744
+    }
+  ]
+}
