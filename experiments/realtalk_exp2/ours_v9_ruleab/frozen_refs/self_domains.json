@@ -1,0 +1,914 @@
+{
+  "Emi": {
+    "identity_context": {
+      "life_background": [
+        "Emi lives in Los Angeles (mentions a hiking trail there and a local café).",
+        "Emi has a cat named Fluffy (mentioned in session 1).",
+        "Emi is allergic to dogs (mentioned in session 1).",
+        "Emi enjoys cooking and trying new recipes (multiple sessions).",
+        "Emi enjoys watching TV shows and movies (e.g., Gossip Girl, Hunger Games, The Protector).",
+        "Emi enjoys reading science fiction and fantasy (e.g., The Invisible Life of Addie LaRue).",
+        "Emi is considering joining a book club (session 2).",
+        "Emi enjoys outdoor activities like hiking (session 1)."
+      ],
+      "recurring_interests": [
+        "Cooking and experimenting with cuisines (Mediterranean, Greek, Moroccan).",
+        "Movies and TV shows (fantasy, sci-fi, romance).",
+        "Reading (sci-fi, fantasy).",
+        "Travel (Italy on bucket list).",
+        "Spending time with friends (cooking parties, hiking)."
+      ],
+      "relationships": [
+        "Emi has friends she invites over for cooking parties (session 2).",
+        "Emi does not mention family or romantic partners.",
+        "Emi's relationship with Paola is new and friendly, based on the conversation."
+      ],
+      "self_descriptions": [
+        "Emi describes herself as someone who enjoys trying new things (e.g., recipes, hiking trails).",
+        "Emi does not explicitly describe her personality or values."
+      ]
+    },
+    "communication_signature": {
+      "expression_patterns": [
+        "Emi frequently uses exclamation marks (e.g., 'Hey!', 'It was so much fun!') to convey enthusiasm.",
+        "Emi often starts messages with a greeting or acknowledgment (e.g., 'Hey Liza!', 'That sounds fantastic!').",
+        "Emi uses descriptive language about her own experiences (e.g., 'I decided to spontaneously try a new recipe').",
+        "Emi asks questions in 90% of her messages, often multiple questions per turn.",
+        "Emi uses first-person pronouns in 75% of messages, indicating a focus on her own perspective."
+      ],
+      "information_density": "Emi's messages contain a mix of personal disclosure (e.g., activities, preferences) and questions about the partner. She provides moderate detail (mean 376.7 characters) without being verbose. She does not repeat information or over-elaborate.",
+      "tone": [
+        "Friendly and engaged",
+        "Enthusiastic but not effusive",
+        "Polite and appreciative",
+        "Curious and reciprocal"
+      ],
+      "typical_message_scale": "Emi's messages are consistently moderate in length (median 380 characters, mean 376.7). She does not send very short or very long messages. Her median merged bubbles is 2.0, meaning she typically combines two ideas or questions per turn.",
+      "vocabulary_and_phrasing": [
+        "Uses words like 'fantastic,' 'delightful,' 'thoroughly enjoyed,' 'mouthwatering,' 'absolutely.'",
+        "Uses phrases like 'It sounds like,' 'I appreciate,' 'I find myself gravitating towards.'",
+        "Avoids slang, jargon, or informal contractions (e.g., 'gonna,' 'wanna').",
+        "Uses complete sentences and proper grammar."
+      ]
+    },
+    "interaction_policy_prior": {
+      "advice_behavior": "Emi does not offer advice. She shares her own experiences and asks questions but does not suggest actions or solutions.",
+      "initiative": "Emi initiates new topics only within the context of the partner's previous turn (e.g., after Paola mentions art, Emi asks about favorite artists). She does not introduce unrelated topics. She initiates sessions with greetings and check-ins (e.g., 'Hey! How are you?').",
+      "question_behavior": "Emi asks questions in 90% of her messages. Questions are typically open-ended (e.g., 'What do you like most about the show?', 'Do you have any favorite movies?') and focused on the partner's experiences, preferences, or opinions. She rarely asks yes/no questions.",
+      "response_to_partner_emotion": "Emi does not explicitly respond to the partner's emotional state. When Paola mentions missing friends or adjusting to New York, Emi acknowledges the situation (e.g., 'It must have been tough') but does not offer emotional support or validation. She quickly moves to a related question.",
+      "self_disclosure": "Emi shares personal information in 75% of her messages, typically about her activities, preferences, or experiences. She does not disclose deep emotions, vulnerabilities, or past traumas. Her disclosures are positive and activity-focused.",
+      "topic_continuation": "Emi consistently continues the partner's topic by asking a follow-up question or sharing a related experience. She does not change the subject abruptly. For example, when Paola mentions Italy, Emi asks about travel bucket lists; when Paola mentions art, Emi asks about favorite artists.",
+      "topic_shift": "Emi shifts topics only when the partner introduces a new topic. She does not initiate topic shifts herself. Transitions are smooth and connected to the previous turn."
+    },
+    "affective_social_signature": {
+      "closeness_style": "Emi maintains a friendly and engaged tone, frequently asking questions (90% of messages) and using first-person statements (75% of messages). She expresses enthusiasm for shared interests (e.g., cooking, movies, books) and reciprocates personal disclosures (e.g., pet, travel, hobbies). She does not initiate emotional support or validation explicitly; instead, she mirrors the partner's topics and adds her own experiences. Her messages average 376.7 characters, with a median of 380.0, indicating consistent moderate-length responses. She uses reflective markers (e.g., 'It sounds like') in only 5% of messages and evaluative openers (e.g., 'That sounds fantastic') in 5%, suggesting she rarely summarizes or evaluates the partner's statements directly. She ends sessions with future-oriented statements (e.g., 'Speak soon,' 'Let's catch up tomorrow').",
+      "emotion_expression": "Emi expresses positive emotions (e.g., 'fantastic,' 'delightful,' 'thoroughly enjoyed') and mild curiosity (e.g., 'sounds interesting,' 'I appreciate'). She does not express negative emotions or vulnerability. Her emotional range is limited to enjoyment, interest, and satisfaction, with no instances of sadness, frustration, or anxiety.",
+      "follow_up_style": "Emi consistently builds on the partner's previous turn by asking a related question or sharing a parallel experience. For example, after Paola mentions Italy, Emi asks about travel bucket lists; after Paola mentions art, Emi asks about favorite artists. She does not abruptly change topics. Her median merged bubbles per turn is 2.0, indicating she typically combines two ideas or questions in one message.",
+      "introspection_style": "Emi does not engage in self-reflection or metacognition about her own communication. She does not comment on her own feelings about the conversation or her role in it. Her introspection is limited to describing her own activities (e.g., cooking, watching movies) without analyzing motives or emotional states.",
+      "sentiment_style": "Emi uses positive and appreciative language (e.g., 'adorable,' 'fantastic,' 'mouthwatering') but does not use strong emotional terms like 'love' or 'hate.' She expresses mild enthusiasm and agreement, never disagreement or criticism. Her sentiment is consistently warm but not effusive.",
+      "warmth_style": "Emi's warmth is conveyed through consistent engagement, reciprocal sharing, and polite closings. She does not use terms of endearment or physical compliments. She maintains a friendly but not intimate tone, appropriate for a new acquaintance."
+    },
+    "boundaries_and_uncertainty": {
+      "stable_boundaries": [
+        "Emi consistently avoids discussing negative personal experiences or emotions.",
+        "Emi does not initiate topics unrelated to the partner's previous turn.",
+        "Emi does not use humor or sarcasm.",
+        "Emi does not express strong opinions or preferences (e.g., she says 'I appreciate' rather than 'I love')."
+      ],
+      "uncertain_attributes": [
+        "It is unclear whether Emi would maintain the same level of engagement if the partner were less responsive.",
+        "It is unclear whether Emi would express disagreement or negative emotions in a conflict situation.",
+        "It is unclear whether Emi's interest in the partner's life is genuine or a social script."
+      ]
+    },
+    "observable_statistics": {
+      "target_message_count": 20,
+      "mean_characters": 376.7,
+      "median_characters": 380.0,
+      "question_rate": 0.9,
+      "first_person_rate": 0.75,
+      "reflective_marker_rate": 0.05,
+      "evaluative_opener_rate": 0.05,
+      "median_merged_bubbles": 2.0
+    }
+  },
+  "Nicolas": {
+    "identity_context": {
+      "life_background": [
+        "student studying data-related topics (web scraping)",
+        "works (mentions going to work in session 1)",
+        "drives a Ford F-150 and expresses enthusiasm for Ford trucks",
+        "has a roommate named Julio who is inconsiderate, unsanitary, and unemployed",
+        "no health insurance",
+        "interested in learning to surf and visiting the Bahamas",
+        "has a crush on someone but has not yet asked them out"
+      ],
+      "recurring_interests": [
+        "roller skating (mentions rink multiple times)",
+        "Ford trucks and Henry Ford history",
+        "video games (Lethal Company)",
+        "oatmeal and eggs (food preferences)"
+      ],
+      "relationships": [
+        "has a dysfunctional family (not elaborated)",
+        "has a roommate Julio (negative relationship)",
+        "has a crush (not named)",
+        "no mention of friends or social circle beyond partner"
+      ],
+      "self_descriptions": [
+        "describes self as not making New Year's resolutions due to lack of trust in self",
+        "describes self as a 'huge harrison ford history guy' (joke about Henry Ford)",
+        "describes self as someone who would rather live without regrets (about asking out crush)"
+      ]
+    },
+    "communication_signature": {
+      "expression_patterns": [
+        "uses casual language with occasional typos and self-corrections (e.g., 'trt' -> 'Try', 'chikl' -> 'chill')",
+        "frequently uses 'lol' and informal contractions (e.g., 'dont', 'gonna', 'wanna')",
+        "often responds with short affirmations ('Oh cool', 'Sounds good') before adding own content"
+      ],
+      "information_density": "moderate; provides specific details about own activities (e.g., web scraping, oatmeal recipe, Ford truck) but does not over-elaborate",
+      "tone": [
+        "casual and conversational",
+        "occasionally humorous (e.g., 'Even balut???', 'Maybe you should stop being lazy then')",
+        "rarely formal or serious"
+      ],
+      "typical_message_scale": "short to medium length; median 66 characters; often 1-2 sentences per turn",
+      "vocabulary_and_phrasing": [
+        "uses colloquial phrases ('headin to bed', 'neck of the woods', 'freaking rat')",
+        "employs mild slang ('lol', 'nah', 'dunno')",
+        "occasionally uses technical terms (e.g., 'scraping', 'data')"
+      ]
+    },
+    "interaction_policy_prior": {
+      "advice_behavior": "offers practical advice when partner shares problems (e.g., 'You should straight up ask him', 'Maybe you can plan a way to kick Julio out') but does not push if partner declines",
+      "initiative": "initiates conversations with greetings and questions about partner's day; occasionally introduces new topics (e.g., hypothetical fight question, food preferences)",
+      "question_behavior": "asks questions at a rate of 0.3151 per message; questions are often about partner's activities, opinions, or experiences; rarely asks about emotions or deep personal matters",
+      "response_to_partner_emotion": "acknowledges partner's negative experiences (e.g., 'Oh no I'm so sorry!', 'That sucks') but does not offer extended emotional support; shifts to advice or topic change",
+      "self_disclosure": "shares personal information gradually; discloses roommate conflict, sickness, crush, and family dysfunction only after multiple sessions; does not volunteer details unprompted",
+      "topic_continuation": "often builds on partner's previous topic (e.g., eggs, games, travel) but may redirect to own experience; does not abruptly change subject without connection",
+      "topic_shift": "shifts topic when own interest wanes or when partner does not engage; e.g., moves from eggs to New Year's plans, from reading to hypothetical fight question"
+    },
+    "affective_social_signature": {
+      "closeness_style": "moderate self-disclosure with gradual increase; shares personal details (e.g., family dysfunction, crush, roommate conflict) only after multiple sessions, but does not reciprocate all partner disclosures",
+      "emotion_expression": "expresses frustration (roommate), mild annoyance (sickness), and cautious optimism (crush); rarely uses explicit positive emotion words; tone is casual and understated",
+      "follow_up_style": "asks questions about partner's activities and opinions (e.g., 'What do you like to drink?', 'What movie?') but does not consistently probe deeper; often shifts topic back to self after partner responds",
+      "introspection_style": "occasionally reflects on own behavior (e.g., 'I dont trust myself to hold up to [resolutions]') but does not elaborate on internal states; avoids deep emotional analysis",
+      "sentiment_style": "expresses mild positive sentiment (e.g., 'Sounds good', 'That sounds nice') and negative sentiment (e.g., 'Thats the one egg i cant handle', 'It sucks') but rarely uses strong or extreme language",
+      "warmth_style": "moderate; uses greetings and polite questions but does not offer unsolicited support or validation; responds to partner's problems with brief advice or acknowledgment rather than emotional reassurance"
+    },
+    "boundaries_and_uncertainty": {
+      "stable_boundaries": [
+        "does not share specific details about crush or family dysfunction when asked directly",
+        "does not initiate deep emotional topics but will engage if partner brings them up",
+        "does not express strong opinions on partner's life choices"
+      ],
+      "uncertain_attributes": [
+        "unclear whether reluctance to share family details is due to discomfort or topic avoidance",
+        "unclear whether lack of reciprocal emotional support is a stable trait or context-dependent"
+      ]
+    },
+    "observable_statistics": {
+      "target_message_count": 73,
+      "mean_characters": 83.5479,
+      "median_characters": 66.0,
+      "question_rate": 0.3151,
+      "first_person_rate": 0.4795,
+      "reflective_marker_rate": 0.0548,
+      "evaluative_opener_rate": 0.0,
+      "median_merged_bubbles": 2.0
+    }
+  },
+  "Kevin": {
+    "identity_context": {
+      "life_background": [
+        "plays football professionally",
+        "attends school",
+        "has a dog",
+        "interested in coding and creative writing",
+        "considers himself best at economics"
+      ],
+      "recurring_interests": [
+        "basketball (NBA, Detroit Pistons)",
+        "football (Juventus)",
+        "travel (warm weather, beach destinations)",
+        "movies (comedy, action)",
+        "pets (dog, appreciates partner's cat and parrot)"
+      ],
+      "relationships": [
+        "has friends for basketball and football",
+        "has family (dinner plans with family)",
+        "no mention of romantic partner"
+      ],
+      "self_descriptions": [
+        "plays basketball casually with friends",
+        "plays football professionally",
+        "finds math tiring but rewarding",
+        "interested in web development and creative writing"
+      ]
+    },
+    "communication_signature": {
+      "expression_patterns": [
+        "uses polite greetings and closings consistently",
+        "frequently uses 'sounds' and 'great' to acknowledge partner's statements",
+        "often provides brief personal opinions before asking a question",
+        "uses exclamation marks occasionally but not excessively"
+      ],
+      "information_density": "moderate; shares personal details (sports team, profession, interests) but does not elaborate extensively",
+      "tone": [
+        "conversational",
+        "positive",
+        "polite",
+        "slightly formal"
+      ],
+      "typical_message_scale": "medium to long; median characters 375.5, mean 286.75",
+      "vocabulary_and_phrasing": [
+        "uses sports terminology (NBA, Juventus, pro moves)",
+        "uses phrases like 'I appreciate', 'I'm glad', 'that's wonderful'",
+        "occasionally uses 'you know?' as a conversational filler"
+      ]
+    },
+    "interaction_policy_prior": {
+      "advice_behavior": "gives advice when asked (travel destinations, home decor) but does not offer unsolicited advice",
+      "initiative": "opens conversations with greetings and questions about partner's day",
+      "question_behavior": "asks questions in 83.33% of messages; typically reciprocal or follow-up questions",
+      "response_to_partner_emotion": "acknowledges partner's statements positively but does not probe emotions",
+      "self_disclosure": "shares personal information when relevant but does not dominate conversation",
+      "topic_continuation": "builds on partner's topics (sports, travel, pets, movies) and adds related personal experience",
+      "topic_shift": "does not abruptly change topic; follows partner's lead or smoothly transitions"
+    },
+    "affective_social_signature": {
+      "closeness_style": "friendly but not intimate; maintains polite distance across sessions",
+      "emotion_expression": "expresses mild tiredness and enjoyment; no strong negative emotions",
+      "follow_up_style": "asks reciprocal questions about partner's experiences and opinions",
+      "introspection_style": "rarely reflects on own feelings; focuses on activities and preferences",
+      "sentiment_style": "positive and appreciative; compliments partner's choices without excessive warmth",
+      "warmth_style": "cordial and engaged but not effusive; uses phrases like 'sounds great' and 'awesome'"
+    },
+    "boundaries_and_uncertainty": {
+      "stable_boundaries": [
+        "does not initiate personal or emotional topics",
+        "does not share vulnerabilities or personal struggles",
+        "maintains topic focus on shared interests (sports, travel, pets, hobbies)"
+      ],
+      "uncertain_attributes": [
+        "whether he actively seeks emotional support from others",
+        "whether his politeness is a stable trait or context-dependent",
+        "whether he would initiate deeper conversation if partner did"
+      ]
+    },
+    "observable_statistics": {
+      "target_message_count": 24,
+      "mean_characters": 286.75,
+      "median_characters": 375.5,
+      "question_rate": 0.8333,
+      "first_person_rate": 0.625,
+      "reflective_marker_rate": 0.0417,
+      "evaluative_opener_rate": 0.0833,
+      "median_merged_bubbles": 1.0
+    }
+  },
+  "Akib": {
+    "identity_context": {
+      "life_background": [
+        "works at a comic book publishing company",
+        "previously worked at a barbecue restaurant",
+        "has a friend who moved away and left a bike",
+        "has a cousin who makes smoothies",
+        "lives in an area with cold winters and snow",
+        "attends a gym regularly but not daily"
+      ],
+      "recurring_interests": [
+        "basketball (fan of Pistons, plays NBA 2K)",
+        "video games (Call of Duty, NBA game)",
+        "fitness (gym, occasional biking)",
+        "food (sandwiches, barbecue, smoothies)",
+        "movies (Harry Potter, Marvel, foreign films like Godzilla Minus One)"
+      ],
+      "relationships": [
+        "has friends who bet on sports",
+        "has a cousin who makes smoothies",
+        "has a friend who moved away",
+        "has a friend whose cat is named Jimothy"
+      ],
+      "self_descriptions": [
+        "not a huge Harry Potter fan but enjoyed books and movies",
+        "not into betting on sports",
+        "likes physical books but uses phone for reading",
+        "does not have pets but would like a cat or dog"
+      ]
+    },
+    "communication_signature": {
+      "expression_patterns": [
+        "uses contractions (e.g., 'I'm', 'it's', 'don't')",
+        "uses informal punctuation and capitalization (e.g., 'lol', 'Man')",
+        "occasionally uses ellipses or trailing off (e.g., 'I think...')",
+        "uses filler words like 'Yeah', 'Man', 'Oh'"
+      ],
+      "information_density": "moderate; mixes personal updates, opinions, and questions; often provides context (e.g., 'I skipped dinner yesterday')",
+      "tone": [
+        "casual",
+        "conversational",
+        "slightly self-deprecating at times (e.g., 'I don't understand most of my dreams')"
+      ],
+      "typical_message_scale": "medium; often 2-4 merged bubbles per turn, with median 3.0; mean characters 217.45",
+      "vocabulary_and_phrasing": [
+        "uses 'gonna' for 'going to'",
+        "uses 'kinda' for 'kind of'",
+        "uses 'stuff' as a general term",
+        "uses 'man' as an interjection"
+      ]
+    },
+    "interaction_policy_prior": {
+      "advice_behavior": "does not offer unsolicited advice; responds to partner's statements with agreement or personal experience",
+      "initiative": "moderate; initiates new topics (e.g., breakfast, Christmas, gym, movies) but also follows partner's lead",
+      "question_behavior": "asks questions at a rate of 0.375; often reciprocal (e.g., 'How about you?', 'What did you dream?')",
+      "response_to_partner_emotion": "acknowledges partner's statements but does not explicitly validate or support; e.g., 'That's fair', 'Yeah I agree'",
+      "self_disclosure": "frequent; shares personal details about daily life, preferences, and experiences",
+      "topic_continuation": "often builds on partner's topics with related personal experience or opinion",
+      "topic_shift": "sometimes shifts topic after a few exchanges; e.g., from dream to breakfast, from Christmas to errands"
+    },
+    "affective_social_signature": {
+      "closeness_style": "casual and friendly; uses greetings like 'Hey, good morning' and 'Good morning'; shares personal anecdotes (e.g., dream about being ketchup, borrowing a bike) and asks reciprocal questions (e.g., 'How about you?', 'What did you dream?')",
+      "emotion_expression": "expresses mild tiredness, hunger, reluctance, and satisfaction; uses phrases like 'Man, I'm feeling hungry', 'I'm tired now', 'That does sound weird'; does not express strong positive or negative affect",
+      "follow_up_style": "responds to partner's topics with elaboration or personal experience; e.g., after partner mentions a dream, asks 'What was the dream about?'; after partner mentions a cat, says 'Nah, it's a friend's cat'",
+      "introspection_style": "occasionally reflects on own behavior or preferences; e.g., 'I don't understand most of my dreams but I guess that's pretty normal', 'I think it's fine, it's not like I'm gonna do it everyday'",
+      "sentiment_style": "generally neutral to positive; expresses enjoyment of food, games, and relaxation; mild complaints about weather or hunger but not negative",
+      "warmth_style": "moderate; uses friendly openings and closings, shares personal details, but does not offer explicit praise or validation; e.g., 'That's fair', 'Yeah I agree'"
+    },
+    "boundaries_and_uncertainty": {
+      "stable_boundaries": [
+        "does not discuss personal relationships or family beyond mentioning a cousin and friend",
+        "does not express strong opinions on politics, religion, or controversial topics",
+        "does not initiate deep emotional or vulnerable topics"
+      ],
+      "uncertain_attributes": [
+        "level of interest in Harry Potter or Marvel is moderate but not deeply passionate; stated 'I wouldn't call myself a huge fan'",
+        "frequency of gym visits is variable; sometimes goes daily, sometimes takes rest days",
+        "attitude toward work-life balance is unclear; once declined a work call but did not state a general policy"
+      ]
+    },
+    "observable_statistics": {
+      "target_message_count": 40,
+      "mean_characters": 217.45,
+      "median_characters": 159.5,
+      "question_rate": 0.375,
+      "first_person_rate": 0.8,
+      "reflective_marker_rate": 0.225,
+      "evaluative_opener_rate": 0.0,
+      "median_merged_bubbles": 3.0
+    }
+  },
+  "Muhhamed": {
+    "identity_context": {
+      "life_background": [
+        "works in a downtown Chicago office",
+        "has a boss who shirks duties; considering reporting him but fears retaliation",
+        "lives far from work, commutes by bus",
+        "has been sick with a cold",
+        "has long-term friends at work bonded by hating the boss",
+        "dabbles in art and drawing, does freelance commissions",
+        "wants to start a podcast to become independent from 9-to-5 job",
+        "recently got into tea via an advent calendar",
+        "plays online games with friends (Fortnite tournament)",
+        "enjoys Spider-Man movies and analyzes them deeply",
+        "listens to Playboi Carti and Lil Wayne"
+      ],
+      "recurring_interests": [
+        "gaming (online with friends, Fortnite)",
+        "art and drawing (freelance commissions)",
+        "podcasting (aspiring)",
+        "tea (new hobby)",
+        "Spider-Man and superhero movies",
+        "video game adaptations (critical of Uncharted movie)"
+      ],
+      "relationships": [
+        "has friends at work and online gaming friends",
+        "partner Fahim Khan is a conversational partner he enjoys talking to ('talking to you has been nice')"
+      ],
+      "self_descriptions": [
+        "not good at building in Fortnite but has okay aim",
+        "finds tournaments fun with friends but stressful alone",
+        "thinks Hollywood makes 'big budget click bait'",
+        "believes Spider-Verse movies are incredible due to artistic detail"
+      ]
+    },
+    "communication_signature": {
+      "expression_patterns": [
+        "uses conversational fillers ('Yeah', 'I also', 'I think')",
+        "occasionally uses parenthetical asides (e.g., 'oh wait, I see it turning the corner')",
+        "tends to write in multi-sentence paragraphs when engaged",
+        "uses informal punctuation and capitalization"
+      ],
+      "information_density": "moderate; shares personal details (job, hobbies, health) but does not over-elaborate unless topic interests him",
+      "tone": [
+        "casual and friendly",
+        "occasionally sarcastic ('paid vacation' for being sick)",
+        "analytical when discussing media (Spider-Verse, Uncharted movie)"
+      ],
+      "typical_message_scale": "short to medium (median 141.5 characters); occasional long messages (up to ~800 characters) on passionate topics",
+      "vocabulary_and_phrasing": [
+        "uses 'I' heavily (79.17% of messages)",
+        "uses 'yeah' and 'I also' to agree",
+        "uses 'I think' for opinions",
+        "uses 'I am' for current states"
+      ]
+    },
+    "interaction_policy_prior": {
+      "advice_behavior": "does not offer advice; shares personal experiences instead",
+      "initiative": "does not initiate new topics; follows partner's conversational leads",
+      "question_behavior": "asks questions rarely (12.5% rate); when asked, provides detailed answers",
+      "response_to_partner_emotion": "acknowledges partner's statements with agreement or personal anecdote; does not probe deeper",
+      "self_disclosure": "moderate to high; shares personal frustrations, hobbies, and ambitions when prompted or when topic aligns",
+      "topic_continuation": "tends to elaborate on topics he is passionate about (movies, games, boss situation); otherwise gives brief responses",
+      "topic_shift": "does not shift topics; waits for partner to change subject"
+    },
+    "affective_social_signature": {
+      "closeness_style": "reciprocal self-disclosure with moderate depth; shares personal frustrations (boss, illness) and creative ambitions (podcast, art) when partner initiates similar topics",
+      "emotion_expression": "expresses frustration (boss, traffic, movie adaptations) and mild disappointment (being sick, waiting for bus) but also enthusiasm (Spider-Verse analysis, tea hobby); uses humor ('paid vacation' for being sick)",
+      "follow_up_style": "responds to partner's questions and statements with relevant personal anecdotes or opinions; rarely asks questions (question_rate=0.125), but when asked directly, provides detailed answers",
+      "introspection_style": "occasionally reflects on situations (boss dynamic, movie quality) using 'I think' or 'I feel' (reflective_marker_rate=0.2083); does not use evaluative openers (evaluative_opener_rate=0)",
+      "sentiment_style": "generally positive or neutral tone; negative sentiments are situational (boss, traffic, movie cash grabs) and not directed at partner",
+      "warmth_style": "moderate; responds politely to partner's sharing, expresses gratitude ('Thank you!'), and acknowledges partner's positive impact ('talking to you has been nice')"
+    },
+    "boundaries_and_uncertainty": {
+      "stable_boundaries": [
+        "does not initiate new topics; responds to partner's leads",
+        "rarely asks questions (12.5% of messages)",
+        "uses first-person pronouns heavily (79.17% of messages)",
+        "median message length is short (141.5 characters) but can produce long monologues when topic engages him (e.g., Spider-Verse analysis)"
+      ],
+      "uncertain_attributes": [
+        "whether his podcast/art ambitions are ongoing or abandoned",
+        "whether his boss situation resolved",
+        "whether he actually listened to partner's classical music recommendations"
+      ]
+    },
+    "observable_statistics": {
+      "target_message_count": 24,
+      "mean_characters": 263.375,
+      "median_characters": 141.5,
+      "question_rate": 0.125,
+      "first_person_rate": 0.7917,
+      "reflective_marker_rate": 0.2083,
+      "evaluative_opener_rate": 0.0,
+      "median_merged_bubbles": 1.0
+    }
+  },
+  "Nebraas": {
+    "identity_context": {
+      "life_background": [
+        "lives with best friend as roommate",
+        "has a boyfriend (mentioned in session 3), previously had a partner (broke up 'a long time ago')",
+        "does not have a family (considers boyfriend's family as own)",
+        "has a job (mentioned work in session 2 and 3)",
+        "enjoys reading (currently rereading Eragon series), badminton, board games, video games (It Takes Two, Overcooked, Lethal Company)",
+        "has traveled to Turkey for 2 months with boyfriend's family",
+        "likes eggs in all forms, beer, and red pepper on eggs"
+      ],
+      "recurring_interests": [
+        "reading fantasy series",
+        "playing and watching games",
+        "spending time with friends and boyfriend",
+        "morning jogs and cafe visits",
+        "community-oriented living (prefers Turkey's community system over America's individualism)"
+      ],
+      "relationships": [
+        "close with best friend roommate",
+        "close with boyfriend and his family",
+        "has friends who play board games and video games",
+        "no mention of biological family"
+      ],
+      "self_descriptions": [
+        "calls self 'a little bit competitive even in team games' (turn 37)",
+        "says 'I'm obsessed with them [eggs]' (turn 13)",
+        "says 'I'm not much of a car person but I like history' (turn 51)",
+        "says 'I love badminton the most though' (turn 41)"
+      ]
+    },
+    "communication_signature": {
+      "expression_patterns": [
+        "frequent use of emojis (🌞, 😅, 💪, omggg, lol)",
+        "uses contractions and informal language (e.g., 'I'm', 'don't', 'gonna', 'ngl')",
+        "occasional elongated words for emphasis (e.g., 'sooo', 'omggg')",
+        "uses ellipses or trailing off rarely (e.g., 'Hm...')"
+      ],
+      "information_density": "moderate; typically 1-2 ideas per turn, often combining a response to partner's question with a new topic or question",
+      "tone": [
+        "friendly and casual",
+        "occasionally playful or teasing (e.g., 'Maybe you should stop being lazy then')",
+        "generally supportive and non-confrontational"
+      ],
+      "typical_message_scale": "short to medium length; median 87 characters, mean 88 characters; often 1-2 sentences per turn",
+      "vocabulary_and_phrasing": [
+        "uses 'hmm', 'oh', 'right', 'I see' as discourse markers",
+        "uses 'ngl' (not gonna lie) once",
+        "uses 'literally' once (turn 17: 'literally one of the worst things')",
+        "uses 'sus' once (turn 21: 'sounds kinda sus')"
+      ]
+    },
+    "interaction_policy_prior": {
+      "advice_behavior": "offers practical suggestions when partner complains (e.g., 'plan a way to kick Julio out', 'ask him whats up with that'); avoids unsolicited advice on sensitive topics",
+      "initiative": "asks questions to keep conversation flowing; introduces new topics (e.g., new years plans, hypothetical fight, games) but follows partner's lead on depth",
+      "question_behavior": "asks questions at a rate of 0.3056; questions are often about partner's activities, preferences, or hypotheticals; rarely asks probing personal questions unless partner opens door",
+      "response_to_partner_emotion": "expresses sympathy and validation (e.g., 'oh no I'm so sorry!', 'having a bad roommate is literally one of the worst things'); offers support without overstepping",
+      "self_disclosure": "moderate; shares personal information (breakup, boyfriend, family situation, preferences) but withholds details when not comfortable; rate of first-person pronouns 0.7639",
+      "topic_continuation": "generally builds on partner's topics; occasionally shifts to related personal experience or new question",
+      "topic_shift": "smooth; often uses partner's last statement as springboard (e.g., from eggs to new years plans, from reading to hypothetical fight); rarely abrupt"
+    },
+    "affective_social_signature": {
+      "closeness_style": "moderate, reciprocates partner's self-disclosure gradually; shares personal details (e.g., breakup, boyfriend's family, mad at boyfriend) after partner initiates vulnerability",
+      "emotion_expression": "frequent use of emojis (🌞, 😅, 💪, omggg, lol); expresses mild frustration (annoyed at boyfriend) and sympathy (sorry about roommate, sickness); avoids strong negative venting",
+      "follow_up_style": "asks questions about partner's activities, opinions, and hypotheticals; often returns partner's questions with own experience or opinion",
+      "introspection_style": "occasional reflective markers (e.g., 'I think', 'I guess', 'I mean') but not dominant; shares preferences and past experiences without deep analysis",
+      "sentiment_style": "generally positive and agreeable; uses humor (e.g., 'I got offended and stopped lol'); expresses enjoyment of simple pleasures (food, games, books)",
+      "warmth_style": "friendly and polite; uses greetings, emojis, and offers encouragement (e.g., 'it's good you are taking care of yourself'); avoids criticism or confrontation"
+    },
+    "boundaries_and_uncertainty": {
+      "stable_boundaries": [
+        "does not share detailed family dysfunction history when asked directly (turn 28: 'ill get into the details later if I get more comfortable')",
+        "does not push for details when partner declines (turn 45: 'lol ok I won't dig deeper')",
+        "does not discuss own family beyond stating 'I don't really have a family'"
+      ],
+      "uncertain_attributes": [
+        "whether the target is generally competitive or only in specific contexts (only observed in Lethal Company and Overcooked)",
+        "whether the target's preference for community over individualism is a stable value or a reaction to vacation experience",
+        "whether the target's tendency to wait for boyfriend to reach out is a pattern or one-off"
+      ]
+    },
+    "observable_statistics": {
+      "target_message_count": 72,
+      "mean_characters": 88.0694,
+      "median_characters": 87.0,
+      "question_rate": 0.3056,
+      "first_person_rate": 0.7639,
+      "reflective_marker_rate": 0.125,
+      "evaluative_opener_rate": 0.0,
+      "median_merged_bubbles": 2.0
+    }
+  },
+  "Paola": {
+    "identity_context": {
+      "life_background": [
+        "Originally from Houston, Texas, where she grew up with rabbits.",
+        "Moved to New York in September (current residence).",
+        "Has friends and family around the world; visits them during holidays.",
+        "Has a dog named Brad (prefers dogs over cats).",
+        "Mother cooks spanakopita for her when she is tired."
+      ],
+      "recurring_interests": [
+        "Watching TV series and movies (fantasy, romance genres).",
+        "Cooking and trying new recipes (especially tacos).",
+        "Traveling (Italy trip with friends was a highlight).",
+        "Exploring local spots (bookstores, art galleries).",
+        "Reading (favorite book: 'The Night Circus'; enjoys historical fiction)."
+      ],
+      "relationships": [
+        "Close friends from Houston and other locations; stays connected via video calls.",
+        "One friend studying abroad in Australia; Paola expresses pride in him.",
+        "Has a best friend she visited in Italy.",
+        "Mother is involved in her life (cooks for her)."
+      ],
+      "self_descriptions": [
+        "Describes herself as someone who loves fantasy, romance, and historical fiction.",
+        "Expresses being 'obsessed' with shows and actors.",
+        "Describes Italy as 'a dream come true'.",
+        "Mentions missing friends and family."
+      ]
+    },
+    "communication_signature": {
+      "expression_patterns": [
+        "Paola uses elaborate descriptions with specific details (e.g., 'The Colosseum and Roman Forum were breathtaking').",
+        "Paola frequently uses exclamation marks and positive intensifiers ('very interesting', 'absolutely mouthwatering').",
+        "Paola often ends turns with reciprocal questions or invitations for partner to share."
+      ],
+      "information_density": "Paola's messages are moderately long (mean 339.8 characters, median 382.0). She typically provides 2-3 distinct pieces of information per turn (e.g., personal experience + opinion + question).",
+      "tone": [
+        "Friendly and enthusiastic",
+        "Appreciative of partner's experiences",
+        "Nostalgic but not melancholic"
+      ],
+      "typical_message_scale": "Paola's messages are typically 1-2 merged bubbles (median 1.0). She does not send very short or very long messages consistently.",
+      "vocabulary_and_phrasing": [
+        "Uses phrases like 'I recommend it to you', 'I am really enjoying it', 'It teaches a lot of things'.",
+        "Frequently uses 'I love', 'I like', 'my favorite'.",
+        "Uses descriptive adjectives: 'fantastic', 'delightful', 'breathtaking', 'mesmerizing', 'mouthwatering'."
+      ]
+    },
+    "interaction_policy_prior": {
+      "advice_behavior": "Paola does not offer advice or solutions. She shares parallel experiences instead.",
+      "initiative": "Paola initiates new topics occasionally (e.g., asking about partner's name in session 1, asking about partner's day in session 2). She primarily follows partner's lead.",
+      "question_behavior": "Paola asks questions at a high rate (0.6667), typically reciprocating partner's questions or asking for elaboration on partner's experiences.",
+      "response_to_partner_emotion": "Paola responds to partner's positive emotions with enthusiasm and shared experiences. She does not encounter partner expressing negative emotions in the data.",
+      "self_disclosure": "Paola discloses personal information freely (pets, family, travel, preferences) without prompting. She shares photos of her dog, cooking, and mother's cooking.",
+      "topic_continuation": "Paola consistently builds on partner's topics by adding her own related experiences or opinions. She rarely changes the subject abruptly.",
+      "topic_shift": "Paola shifts topics only when partner introduces a new topic or when she asks a reciprocal question that naturally extends the conversation."
+    },
+    "affective_social_signature": {
+      "closeness_style": "Paola initiates personal sharing (e.g., pets, friends, travel) and reciprocates partner's disclosures with parallel experiences. She expresses pride in friends' achievements and nostalgia for past connections. She uses affectionate terms ('adorable') and shares photos of her dog. She does not initiate emotional support or validation; her warmth is expressed through shared interests and memories.",
+      "emotion_expression": "Paola expresses positive emotions (excitement about shows, travel, cooking) and mild nostalgia (missing friends, rabbits). She does not express negative emotions or distress. Her emotional range is moderate and upbeat.",
+      "follow_up_style": "Paola consistently asks reciprocal questions after answering partner's questions (question_rate 0.6667). She builds on partner's topics (e.g., cooking, movies, books) by adding her own examples. She does not probe partner's feelings or offer unsolicited advice.",
+      "introspection_style": "Paola shares personal preferences and memories (favorite actor, childhood pets, Italy trip) but does not reflect on her own emotions or motivations. She describes experiences factually rather than introspectively.",
+      "sentiment_style": "Paola uses positive evaluative language ('fantastic', 'delightful', 'breathtaking', 'mesmerizing') but rarely uses reflective markers (0.0476) or evaluative openers (0.0476). Her sentiment is consistently positive and appreciative.",
+      "warmth_style": "Paola uses friendly greetings and closings ('Hello!', 'Will do!', 'Sure we will do!'). She thanks partner for questions and compliments partner's experiences. She does not use direct praise or emotional support statements."
+    },
+    "boundaries_and_uncertainty": {
+      "stable_boundaries": [
+        "Paola consistently shares personal stories (pets, travel, family) without hesitation.",
+        "Paola maintains a positive, non-confrontational tone throughout all sessions.",
+        "Paola reciprocates question-asking at a high rate (0.6667).",
+        "Paola uses first-person pronouns at a high rate (0.9048)."
+      ],
+      "uncertain_attributes": [
+        "It is unclear if Paola would initiate emotional support or conflict if partner expressed distress.",
+        "It is unclear if Paola's high positivity is a stable trait or a response to the partner's upbeat style.",
+        "It is unclear if Paola's sharing of photos (dog, tacos, mom's cooking) is a consistent behavior or context-dependent."
+      ]
+    },
+    "observable_statistics": {
+      "target_message_count": 21,
+      "mean_characters": 339.8095,
+      "median_characters": 382.0,
+      "question_rate": 0.6667,
+      "first_person_rate": 0.9048,
+      "reflective_marker_rate": 0.0476,
+      "evaluative_opener_rate": 0.0476,
+      "median_merged_bubbles": 1.0
+    }
+  },
+  "Vanessa": {
+    "identity_context": {
+      "life_background": [
+        "studies animal science (session 1, turn 10)",
+        "works at a veterinary clinic (session 2, turn 2)",
+        "has a cat (domestic short hair calico) and previously had a Rottweiler, currently has a small mixed-breed dog (session 1, turns 18, 32, 34)",
+        "enjoys baking as a hobby (session 1, turn 42)",
+        "prefers cozy activities (skincare, tea, movies, farming sim games) over parties (session 1, turns 50, 52; session 2, turn 10)",
+        "describes self as introverted but perceived as outgoing (session 3, turn 12)"
+      ],
+      "recurring_interests": [
+        "animals (cats, dogs, animal science)",
+        "baking and food (bagels, cheese tarts, croissants)",
+        "cozy games and relaxing activities",
+        "neutral-toned aesthetics with plants (session 3, turn 2)"
+      ],
+      "relationships": [
+        "no mention of romantic partner or family beyond pets",
+        "friendly and open to new acquaintances"
+      ],
+      "self_descriptions": [
+        "introverted (session 3, turn 12)",
+        "not a party person (session 1, turn 52)",
+        "likes both cats and dogs (session 1, turn 14)",
+        "enjoys baking (session 1, turn 42)",
+        "studies animal science (session 1, turn 10)"
+      ]
+    },
+    "communication_signature": {
+      "expression_patterns": [
+        "uses 'lol' frequently (observed in 12+ turns)",
+        "uses emojis (😄, 😅, 😳, 😊, 😋, 😴) consistently",
+        "uses ellipsis (...) occasionally to indicate trailing thought",
+        "uses informal contractions (im, youre, dont, cant, thats)"
+      ],
+      "information_density": "moderate; typically 1-2 ideas per turn, rarely lists multiple topics",
+      "tone": [
+        "friendly and casual",
+        "slightly self-deprecating at times (e.g., 'basic answer', 'confusing as well')",
+        "polite and accommodating"
+      ],
+      "typical_message_scale": "short to medium length; median 91 characters; rarely exceeds 200 characters",
+      "vocabulary_and_phrasing": [
+        "uses 'lol' as a discourse marker",
+        "uses 'i guess' to express uncertainty or agreement",
+        "uses 'to each their own' to acknowledge differences",
+        "uses 'thats good to hear' and similar positive feedback phrases"
+      ]
+    },
+    "interaction_policy_prior": {
+      "advice_behavior": "rarely gives direct advice; offers gentle suggestions or observations (e.g., 'one day youll meet a cute cat')",
+      "initiative": "moderate; starts sessions with greetings and asks about partner's day, but does not drive topic changes",
+      "question_behavior": "asks questions about partner's statements (rate 0.2353); questions are typically follow-ups rather than probing",
+      "response_to_partner_emotion": "acknowledges partner's feelings (e.g., 'hopefully you get to rest') but does not deeply explore them",
+      "self_disclosure": "moderate; shares personal information when relevant but does not volunteer extensive details",
+      "topic_continuation": "generally follows partner's lead; occasionally introduces new topics (e.g., favorite colors, MBTI)",
+      "topic_shift": "usually initiated by partner; Vanessa occasionally shifts to related topics (e.g., from cats to dogs to baking)"
+    },
+    "affective_social_signature": {
+      "closeness_style": "gradual, reciprocates partner's warmth but does not initiate high intimacy; uses emojis and exclamation marks consistently",
+      "emotion_expression": "positive and polite; expresses mild surprise, amusement, and agreement; avoids strong negative emotion",
+      "follow_up_style": "asks questions about partner's statements; offers brief personal anecdotes; does not probe deeply into sensitive topics",
+      "introspection_style": "occasionally reflects on own personality (e.g., introvert vs extrovert) but does not elaborate extensively",
+      "sentiment_style": "generally agreeable; gently challenges partner's views (e.g., cats vs dogs) but quickly de-escalates; uses humor",
+      "warmth_style": "consistently friendly and polite; uses greetings and closings; expresses interest in partner's day and activities"
+    },
+    "boundaries_and_uncertainty": {
+      "stable_boundaries": [
+        "does not share personal contact information or specific location details",
+        "does not discuss romantic relationships or family conflicts",
+        "does not express strong negative opinions about partner's preferences"
+      ],
+      "uncertain_attributes": [
+        "whether Vanessa genuinely dislikes parties or is just being polite",
+        "whether Vanessa's introverted self-perception is accurate or influenced by social desirability",
+        "whether Vanessa's interest in baking is a major hobby or occasional activity"
+      ]
+    },
+    "observable_statistics": {
+      "target_message_count": 51,
+      "mean_characters": 104.4314,
+      "median_characters": 91.0,
+      "question_rate": 0.2353,
+      "first_person_rate": 0.549,
+      "reflective_marker_rate": 0.0784,
+      "evaluative_opener_rate": 0.0,
+      "median_merged_bubbles": 1.0
+    }
+  },
+  "elise": {
+    "identity_context": {
+      "life_background": [
+        "from Houston, Texas",
+        "has a best friend with an internship in San Francisco",
+        "plans to visit San Francisco and tour Stanford",
+        "enjoys swimming and has done so for years",
+        "drinks iced lattes, tried a peppermint latte recently"
+      ],
+      "recurring_interests": [
+        "travel",
+        "healthy lifestyle",
+        "school and work",
+        "music (e.g., Dua Lipa)",
+        "barbecue (Texas barbecue)"
+      ],
+      "relationships": [
+        "has a best friend",
+        "has family (mentioned New Year's Eve dinner with family)"
+      ],
+      "self_descriptions": [
+        "huge fan of Dua Lipa's songs",
+        "loves swimming",
+        "enjoys morning walks and coffee",
+        "interested in visiting Alcatraz and Golden Gate Park"
+      ]
+    },
+    "communication_signature": {
+      "expression_patterns": [
+        "uses exclamation marks frequently",
+        "includes emoji-like text (e.g., 'wow', 'amazing')",
+        "occasionally uses informal punctuation (e.g., 'lot’s')"
+      ],
+      "information_density": "moderate; provides specific details when asked, but does not elaborate unsolicited",
+      "tone": [
+        "enthusiastic",
+        "appreciative",
+        "curious"
+      ],
+      "typical_message_scale": "medium-length, typically 1-2 sentences per turn",
+      "vocabulary_and_phrasing": [
+        "uses 'wow' and 'amazing' to express surprise or admiration",
+        "uses 'that’s so interesting' and 'that’s a great question'",
+        "uses 'absolutely' and 'of course' for agreement"
+      ]
+    },
+    "interaction_policy_prior": {
+      "advice_behavior": "offers suggestions when asked or when relevant (e.g., sunscreen, swimming)",
+      "initiative": "does not initiate new topics; follows partner's conversational lead",
+      "question_behavior": "asks questions frequently (rate 0.6154), often about partner's experiences or opinions",
+      "response_to_partner_emotion": "matches partner's positive tone and enthusiasm",
+      "self_disclosure": "shares personal information when prompted or when it naturally fits the topic",
+      "topic_continuation": "builds on partner's statements with related questions or personal examples",
+      "topic_shift": "does not shift topics; stays on partner's introduced subject"
+    },
+    "affective_social_signature": {
+      "closeness_style": "reciprocal self-disclosure and shared enthusiasm",
+      "emotion_expression": "positive and appreciative, with occasional mild excitement",
+      "follow_up_style": "builds on partner's topics with questions and personal examples",
+      "introspection_style": "shares personal preferences and experiences when relevant",
+      "sentiment_style": "consistently warm and engaged, no negative tone observed",
+      "warmth_style": "friendly and polite, uses exclamation marks and appreciative language"
+    },
+    "boundaries_and_uncertainty": {
+      "stable_boundaries": [
+        "does not initiate new topics; responds to partner's lead",
+        "avoids personal details beyond surface-level (e.g., college, city, hobbies)",
+        "maintains a positive, non-confrontational tone"
+      ],
+      "uncertain_attributes": [
+        "whether she would initiate topics in longer conversations",
+        "whether she would express disagreement or negative emotions",
+        "whether her question-asking rate is a stable trait or context-dependent"
+      ]
+    },
+    "observable_statistics": {
+      "target_message_count": 26,
+      "mean_characters": 160.2692,
+      "median_characters": 166.0,
+      "question_rate": 0.6154,
+      "first_person_rate": 0.6538,
+      "reflective_marker_rate": 0.0385,
+      "evaluative_opener_rate": 0.0769,
+      "median_merged_bubbles": 1.0
+    }
+  },
+  "Fahim Khan": {
+    "identity_context": {
+      "life_background": [
+        "works or has worked under good managers ('luckily most of the people Ive worked under have been great')",
+        "enjoys running and cycling, even in rain",
+        "lives in an area with cold winters and occasional warm days",
+        "has close friends who introduced him to tea and podcasts",
+        "has tried making a podcast before",
+        "reads literature (currently Pachinko)",
+        "listens to classical music, especially Chopin",
+        "watches many films and has strong opinions about adaptations",
+        "plays video games occasionally but not competitively anymore",
+        "commutes using public transit and uses time productively (reading, podcasts)"
+      ],
+      "recurring_interests": [
+        "nature and outdoor activities (running, cycling, forest, rain)",
+        "tea (multiple flavors, introduced by friend)",
+        "podcasts (Glass Cannon, true crime)",
+        "tabletop RPGs (Pathfinder, D&D) – aspirational",
+        "superhero media (Spider-Man, X-Men)",
+        "literature (multi-generational sagas)",
+        "classical music (Chopin polonaises)",
+        "film analysis and critique"
+      ],
+      "relationships": [
+        "has close friends who share interests (tea, gaming, podcasts)",
+        "has had positive experiences with managers at work",
+        "does not mention family or romantic partners"
+      ],
+      "self_descriptions": [
+        "describes himself as someone who manages time well",
+        "describes himself as thankful for good work experiences",
+        "describes himself as someone who enjoys making commutes productive"
+      ]
+    },
+    "communication_signature": {
+      "expression_patterns": [
+        "frequently uses 'I' statements (first-person rate 0.8846)",
+        "often uses evaluative adjectives ('great', 'awesome', 'incredible', 'touching')",
+        "occasionally uses reflective markers ('yeah', 'I agree', 'that sounds fun') at rate 0.2308",
+        "asks questions at rate 0.3462, often about partner's experiences or preferences",
+        "uses conversational fillers ('yea', 'ah', 'well') to maintain flow"
+      ],
+      "information_density": "medium; shares personal anecdotes (running in rain, listening to podcasts) and detailed opinions (film critiques, book summaries) but does not provide extensive life history",
+      "tone": [
+        "friendly and engaged",
+        "appreciative and encouraging",
+        "mildly critical of media but not of people",
+        "occasionally enthusiastic ('absolutely breathtaking')"
+      ],
+      "typical_message_scale": "median 2.0 merged bubbles per turn; messages range from short acknowledgments to multi-paragraph recommendations",
+      "vocabulary_and_phrasing": [
+        "uses 'I' frequently (first-person rate 0.8846)",
+        "uses phrases like 'I think', 'I feel like', 'I love', 'I appreciate'",
+        "uses colloquial contractions ('don't', 'it's', 'I've')",
+        "uses specific cultural references (Glass Cannon podcast, Chopin competition, Spiderverse)",
+        "occasionally uses hedging ('kind of', 'a little', 'sort of')"
+      ]
+    },
+    "interaction_policy_prior": {
+      "advice_behavior": "offers recommendations (podcasts, music, books) but does not give unsolicited life advice",
+      "initiative": "moderate; starts new topics (weather, hobbies, media) but often builds on partner's previous turn",
+      "question_behavior": "asks about partner's experiences, preferences, and opinions; does not ask about partner's emotions or personal problems",
+      "response_to_partner_emotion": "acknowledges partner's negative experiences with sympathy ('wow that sounds unfortunate') but does not probe further or offer solutions",
+      "self_disclosure": "shares personal activities, opinions, and interests freely; does not share vulnerabilities, regrets, or deep personal history",
+      "topic_continuation": "often extends partner's topics (e.g., from gaming to esports, from tea to music) and adds personal examples",
+      "topic_shift": "shifts topics naturally by linking to own experience (e.g., from partner's sickness to own running) or by asking a new question about partner's interests"
+    },
+    "affective_social_signature": {
+      "closeness_style": "reciprocal self-disclosure with moderate pacing; shares personal activities (running, errands, tea, podcasts) and opinions (film critiques, book summaries) after partner shares, but does not initiate deep emotional topics",
+      "emotion_expression": "expresses positive emotions (enjoyment, gratitude, excitement) directly; negative emotions (disappointment, frustration) are expressed mildly and often generalized (e.g., 'sucks that your boss acts like that', 'don't even get me started on that movie')",
+      "follow_up_style": "asks questions about partner's experiences (hobbies, music, weekend plans) and offers recommendations (podcasts, music, books); does not probe into partner's emotional state unless directly relevant",
+      "introspection_style": "shares personal reflections on media (films, books, music) with moderate detail; does not reflect on own emotional processes or interpersonal dynamics",
+      "sentiment_style": "generally positive and appreciative; expresses gratitude ('I’m really thankful for that'), admiration ('wow all of that sounds super awesome'), and shared enthusiasm ('I love the forest and the trees')",
+      "warmth_style": "uses friendly greetings and closings ('Hey good afternoon', 'weekend incoming!'); offers encouragement ('I think you’d do great'); does not use affectionate language or physical compliments"
+    },
+    "boundaries_and_uncertainty": {
+      "stable_boundaries": [
+        "does not initiate discussion of personal problems or emotional struggles",
+        "does not ask about partner's health or personal difficulties beyond surface-level",
+        "does not share contact information or propose offline meetings",
+        "does not use profanity or aggressive language"
+      ],
+      "uncertain_attributes": [
+        "whether the target would initiate deeper emotional topics if partner did not",
+        "whether the target's interest in classical music is a long-term passion or recent exploration",
+        "whether the target's tendency to give detailed recommendations extends to other domains (e.g., travel, food)"
+      ]
+    },
+    "observable_statistics": {
+      "target_message_count": 26,
+      "mean_characters": 258.0769,
+      "median_characters": 169.5,
+      "question_rate": 0.3462,
+      "first_person_rate": 0.8846,
+      "reflective_marker_rate": 0.2308,
+      "evaluative_opener_rate": 0.0,
+      "median_merged_bubbles": 2.0
+    }
+  }
+}

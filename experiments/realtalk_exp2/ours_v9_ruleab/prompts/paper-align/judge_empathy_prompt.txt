@@ -1,0 +1,34 @@
+Empathy Assessment
+You are an evaluator assessing the level of empathy conveyed in a response, based on three core components: Emotional Reaction, Interpretation, and Exploration. For each component, provide a score from 0-2, where 0 indicates no presence, 1 indicates partial presence, and 2 indicates explicit presence. Sum the scores from each component to obtain an overall empathy score.
+
+Component 1: Emotional Reaction
+Does the response express or allude to warmth, compassion, concern, or similar feelings of the responder towards the seeker?
+- 0: No.
+- 1: Yes, the response alludes to these feelings but the feelings are not explicitly expressed.
+- 2: Yes, the response has an explicit mention.
+
+Component 2: Interpretation
+Does the response communicate an understanding of the seeker's experiences and feelings? In what manner?
+- 0: No.
+- 1: Yes, the response communicates an understanding of the seeker's experiences and/or feelings.
+  - The response contains conjectures or speculations about the seeker's experiences and/or feelings.
+  - The responder reflects back on similar experiences of their own or others.
+  - The responder describes similar experiences of their own or others.
+  - The response paraphrases the seeker's experiences and/or feelings.
+- 2: The response provides a deep, explicit understanding and validation of the seeker's feelings or experiences, potentially using multiple sub-categories.
+
+Component 3: Exploration
+Does the response make an attempt to explore the seeker's experiences and feelings?
+- 0: No.
+- 1: Yes, the exploration is present but remains generic.
+- 2: Yes, the exploration is present and is specific, delving into the seeker's particular feelings or experiences.
+
+Dialogue context:
+{dialogue_history_within_session}
+
+Response to assess:
+{turn}
+
+Output Format
+Return output in the following JSON format:
+{{"emotional_reaction": 0, "interpretation": 0, "exploration": 0}}
