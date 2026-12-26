@@ -39,6 +39,8 @@ cd realtalk-exp2-clean
 │   └── realtalk_gpt_judge.py                    #   GPT Judge 解析与接口封装
 └── experiments/realtalk_exp2/
     ├── .env.example                             # API 密钥环境变量模板（复制为 .env 后填写，切勿提交）
+    ├── control_panel.py                         # 【可视化控制台】Web 界面（超参/top-k/提示词编辑/实时日志/结果表）
+    ├── run_experiment_from_config.py            # 【配置驱动统一运行器】CLI 接收 JSON 配置跑生成+评测+汇总
     ├── ours_v9_ruleab/                          # 【原版 Ours：V9 + Rule A+B】
     │   ├── actor_replay.py                      #   Actor + Rule A+B 重放脚本（复现论文 Ours 行）
     │   ├── judge_arm.py                         #   统一 paper-align GPT Judge 评分脚本
@@ -50,7 +52,7 @@ cd realtalk-exp2-clean
     └── baselines_5methods/                      # 【5 个对比基线 + 分析实验】
         ├── scripts/
         │   ├── build_profiles.py                #   步骤 1 & 3：构建 Memory / PHF / AUM / HumanLM 的 Ca 画像
-        │   ├── build_retrieval.py               #   步骤 2：Contriever 稠密检索（RAG top-6 / AUM top-8 / PHF 邻居）
+        │   ├── build_retrieval.py               #   步骤 2：Contriever 稠密检索（默认 RAG top-3 / AUM top-3 / PHF top-2 邻居，支持参数调整）
         │   ├── run_baselines.py                 #   步骤 4：跑 5 个基线的全量 519 生成（Orig 标准协议）
         │   ├── eval_all8.py                     #   步骤 5：算本地 5 指标 + 汇总 8 指标 Table 2 与显著性检验
         │   ├── run_all.sh                       #   一键顺序跑通 5 基线全量 519 的脚本
@@ -170,9 +172,9 @@ WORK=work_baselines_repro
 .venv-api/bin/python $SCRIPTS/build_profiles.py \
   --output-dir $WORK/profiles --phase stage1 --model deepseek-v4-flash-0731 --workers 4
 
-# Step 2: Contriever 检索（RAG top-6 / AUM top-8 预算筛选 / PHF top-3 同伴邻居）
+# Step 2: Contriever 稠密检索（默认 RAG top-3 / AUM top-3 / PHF top-2 同伴邻居）
 .venv-eval/bin/python $SCRIPTS/build_retrieval.py \
-  --profiles-dir $WORK/profiles
+  --profiles-dir $WORK/profiles --rag-topk 3 --aum-budget 3 --phf-topk 2
 
 # Step 3: 提炼 PHF 第三层 Collaborative Field（仅使用 Ca-only 同伴，严禁泄漏自身或 Cb 伙伴）
 .venv-api/bin/python $SCRIPTS/build_profiles.py \
@@ -266,3 +268,28 @@ done
 | `CA-HumanLM` | `0.15 ± 0.03` | `0.85 ± 0.01` | `0.66 ± 0.09` | `0.51 ± 0.11` | `0.63 ± 0.19` | `0.50 ± 0.18` | `0.07 ± 0.01` | `1.30 ± 0.20` | `0.169` |
 | `CA-Ours (bare)` *(同裸骨架)* | **`0.15 ± 0.03`** | `0.85 ± 0.01` | `0.65 ± 0.14` | `0.55 ± 0.08` | **`0.67 ± 0.20`** | `0.51 ± 0.20` | `0.07 ± 0.01` | `1.25 ± 0.16` | `0.182` |
 | **`CA-Ours (V9+AB)`** *(完整版)* | `0.14 ± 0.04` | **`0.85 ± 0.01`** | **`0.79 ± 0.06`** | **`0.63 ± 0.12`** | `0.63 ± 0.16` | `0.46 ± 0.21` | `0.08 ± 0.01` | **`1.12 ± 0.22`** | **`0.215`** |
+
+---
+
+## 六、可视化实验控制台（超参 + 提示词 + top-k 一体化控制界面）
+
+不想手敲命令行时，可以直接启动零依赖内置 Web 控制台（仅依赖 Python 标准库，Windows / Linux 通用）：
+
+```bash
+# 本地直接启动
+python experiments/realtalk_exp2/control_panel.py --port 8765
+# 浏览器打开 http://127.0.0.1:8765
+
+# 如果跑在远程 Linux 服务器上，先本地端口转发：
+ssh -L 8765:127.0.0.1:8765 <user>@<server>
+# 然后本机浏览器打开 http://127.0.0.1:8765
+```
+
+控制台支持：
+- **一键预设切换**：`Orig 标准 150` / `Orig 标准 519` / `CA 去积极偏置 150` / `A1N 掩码+中性 150`；
+- **全量超参实时控制**：`model`、`judge_model`、`temperature`、`top_p`、`max_tokens`、`state_temperature`、`workers`、`judge_workers`、**`RAG top-k`（默认 `3`）**、**`AUM top-k`（默认 `3`）**、**`PHF 邻居 top-k`（默认 `2`）**、`mask_self_turns`、`max_cb_turns`、`apply_rule_ab`、`limit`；
+- **全量提示词可视化编辑**：统一生成 `System Prompt` / `User Template`、`HumanLM` 潜状态提示词、`Ours (V9+AB)` 追加约束及 `Rule A+B` 条款；每次运行自动存档 `work_runs/<run_name>/run_config.json`；
+- **安全校验与实时监控**：支持 `Dry-Run 校验配置`（0 API 费用）、启动/停止任务、实时滚动日志、自动渲染 8 项官方指标结果对比表，并支持导出 JSON 配置给 CLI 复跑：
+  ```bash
+  python experiments/realtalk_exp2/run_experiment_from_config.py --config my_run.json
+  ```

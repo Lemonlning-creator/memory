@@ -2,11 +2,11 @@
 """Precompute dense retrieval indices using cached facebook/contriever (offline).
 
 Produces three strictly Ca-only / causal retrieval artifacts:
-  1. rag_retrieved.json : top-6 Ca dialogue exchanges for each of the 519 Cb turns
-  2. phf_neighbors.json : top-3 most behaviorally similar peer speakers per speaker
+  1. rag_retrieved.json : top-k (default 3) Ca dialogue exchanges for each of the 519 Cb turns
+  2. phf_neighbors.json : top-k (default 2) most behaviorally similar peer speakers per speaker
                           (computed over Ca-only Practice+Habitus, strictly excluding
                           self and the speaker's Cb test partner)
-  3. aum_selected.json  : budgeted top-8 atomic profile fields per Cb turn
+  3. aum_selected.json  : budgeted top-k (default 3) atomic profile fields per Cb turn
                           (faithful to Sankar et al.'s budgeted AUM retriever)
 """
 
@@ -99,8 +99,9 @@ def main() -> None:
     )
     ap.add_argument("--profiles-dir", type=Path, required=True)
     ap.add_argument("--encoder", default="facebook/contriever")
-    ap.add_argument("--rag-topk", type=int, default=6)
-    ap.add_argument("--aum-budget", type=int, default=8)
+    ap.add_argument("--rag-topk", type=int, default=3)
+    ap.add_argument("--aum-budget", type=int, default=3)
+    ap.add_argument("--phf-topk", type=int, default=2)
     args = ap.parse_args()
 
     sys.path.insert(0, str(args.repo))
@@ -140,7 +141,7 @@ def main() -> None:
                 continue
             cands.append({"speaker": other, "cosine": round(float(sim_mat[idx, j]), 4)})
         cands.sort(key=lambda x: x["cosine"], reverse=True)
-        phf_neighbors[spk] = cands[:3]
+        phf_neighbors[spk] = cands[: args.phf_topk]
 
     (args.profiles_dir / "phf_neighbors.json").write_text(
         json.dumps(phf_neighbors, ensure_ascii=False, indent=2), encoding="utf-8"

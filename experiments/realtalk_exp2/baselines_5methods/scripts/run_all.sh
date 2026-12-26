@@ -27,11 +27,12 @@ echo "=== [1/5] Build Ca-only profiles (Memory, PHF stage1, AUM, HumanLM) ==="
   --output-dir "$WORK_DIR/profiles" \
   --phase stage1 --model "$MODEL" --workers 4
 
-echo "=== [2/5] Build Contriever retrieval (RAG top-6, AUM top-8, PHF top-3 peers) ==="
+echo "=== [2/5] Build Contriever retrieval (RAG top-3, AUM top-3, PHF top-2 peers) ==="
 "$PY_EVAL" "$SCRIPTS/build_retrieval.py" \
   --repo "$REPO_ROOT" \
   --dataset "$REPO_ROOT/dataset" \
-  --profiles-dir "$WORK_DIR/profiles"
+  --profiles-dir "$WORK_DIR/profiles" \
+  --rag-topk 3 --aum-budget 3 --phf-topk 2
 
 echo "=== [3/5] Distill PHF Collaborative Field (Ca-only peers) ==="
 "$PY_API" "$SCRIPTS/build_profiles.py" \
