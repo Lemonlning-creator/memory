@@ -11,16 +11,16 @@
 
 | 项目 | 位置 |
 | :--- | :--- |
-| **GitHub 仓库（本干净复现版）** | `https://github.com/Nobody-ly/memory.git` |
+| **GitHub 仓库（主仓库干净复现版）** | `https://github.com/Lemonlning-creator/memory.git` |
 | **指定干净分支** | **`release/realtalk-exp2-clean-repro`** |
 | **基础冻结代码提交（V9）** | `5927bbff03fda74eebaeb99e0c57203a644cfd74` |
-| **上游主仓库（只读参考）** | `https://github.com/Lemonlning-creator/memory.git` |
+| **镜像备份仓库** | `https://github.com/Nobody-ly/memory.git`（同分支同步） |
 
 克隆指定干净分支：
 
 ```bash
 git clone -b release/realtalk-exp2-clean-repro --single-branch \
-  https://github.com/Nobody-ly/memory.git realtalk-exp2-clean
+  https://github.com/Lemonlning-creator/memory.git realtalk-exp2-clean
 cd realtalk-exp2-clean
 ```
 
