@@ -31,16 +31,26 @@ experiments/realtalk_exp2/ca3_calibrated_5baselines/
 
 ---
 
-## 二、核心参数配置一览
+## 二、相对原版（`Orig`）的完整修改清单与配置说明
 
-| 维度 | 本版（`CA3`）设置 | 说明 |
-| :--- | :--- | :--- |
-| **覆盖方法** | `memory / rag / phf / aum / humanlm` | 仅 5 个对比基线，不改动 `Ours` |
-| **生成模型与解码** | `deepseek-v4-flash-0731`，`temperature=0.8`，`top_p=0.9`，`max_tokens=300` | `enable_thinking=False` |
-| **潜状态推理（HumanLM）** | `state_temperature=0.0`，`top_p=0.1`，`max_tokens=450` | 低温防阶段 1 飘回 `happy/joy` |
-| **检索 / 记忆预算** | `Memory 3+1` / `RAG top-1` / `AUM top-1`（最高余弦分） / `PHF top-1` 同伴 | 全部极简预算 |
-| **阶段 B 提示词设计** | **不限制句长** + 强效价与情感校准（禁用 `!`/笑声/积极形容词/乐观收尾、禁止镜像附和）+ **完全去除论文/方法名** | 消除正向讨好偏置，同时保持自然篇幅（182–208 字） |
-| **评测模式** | 默认**仅跑本地 5 指标**（`ROUGE-L / BERTScore / CardiffNLP Sentiment, Emotion, Intimacy`），0 Judge 费用 | 如需补跑 GPT Judge，只需设 `RUN_JUDGE=1` 直接对 `results_full519/out/ca3-*` 评分 |
+本版在**不改动评测代码、不改动 REALTALK 519 数据划分、不改动原版 `baselines_5methods/` 任何文件**的前提下，集中做了以下 5 类改动：
+
+| 改动项 | 原版 `Orig` 设置 | 本版 `CA3` 设置 | 修改目的 |
+| :--- | :--- | :--- | :--- |
+| **1. 检索与记忆预算** | `Memory 12–20 + 3–5`<br>`RAG top-6`<br>`AUM top-8`（强制含 `communication_style`）<br>`PHF top-3` 同伴 | **`Memory 3 + 1`**<br>**`RAG top-1`**<br>**`AUM top-1`**（按 Contriever 最高余弦分）<br>**`PHF top-1` 同伴**（已重提 `Field`） | 压缩基线冗余上下文注入，减少过拟合与信息溢出 |
+| **2. 解码温度与核采样** | 生成 `T=0.6, top_p=0.9`<br>`HumanLM` 阶段 1 `state_T=0.2` | 生成 **`T=0.8, top_p=0.9`**<br>`HumanLM` 阶段 1 **`state_T=0.0, top_p=0.1`** | 生成端适度提高采样熵；`HumanLM` 潜状态推理用低温 `0.0` 严格锁死情感校准不飘回 `happy` |
+| **3. 阶段 B 情感校准（不限句长）** | 无任何情感/语气约束（模型默认 `65–74% joy`） | 新增 **严格效价与情感校准**：默认中性/客观/克制，禁用 `!`/笑声/积极赞美词/乐观收尾，禁止镜像附和对方热情；**不限制回复句长** | 消除 RLHF 默认积极偏置使 `pos/neu/neg` 回到真值附近，同时保留 `182–208` 字自然篇幅、避免短句拉高 `Semantic`/`Empathy` |
+| **4. 去除论文/方法名与括号** | 提示词与标题含 `PHF / AUM / HumanLM / Wu et al.` 等论文名与括号注释 | **全部删去论文名、作者名、方法名与括号提示**，只描述纯任务要求 | 避免模型被学术名词/元知识诱导，保持纯任务驱动 |
+| **5. 评测开关** | 默认同时跑本地 5 指标 + GPT Judge | 默认 **仅跑本地 5 指标（0 Judge 费用）**，支持 `RUN_JUDGE=1` 按需开启 | 方便低成本快速迭代，全量 519 预测已保存可随时补评 Judge |
+
+### 本版核心提示词原文与中文对照
+
+1. **阶段 B 统一生成 `System Prompt`（5 个基线共用，不限句长）**：
+   - 英文原文见同目录 [`config.json`](config.json) 的 `prompts.gen_system_prompt` 与 [`run_ca3.py`](run_ca3.py) 中的 `GEN_SYSTEM_CA3`。
+   - **中文对照**：默认采用严格中性、客观、分析性、就事论事、略带疏离或克制的语气；不要默认输出积极情感、乐观、热情、夸赞、鼓励或欢快附和；避免感叹号（`!`）、表情、笑声（`haha/lol`）、积极形容词（`great/awesome/nice/good/amazing/wonderful/happy/glad/excited/love`）及乐观安抚收尾（`good luck/hope it goes well/sounds good/proud of you/you got this`）；不要镜像附和对方积极情绪，改为关注事实细节、现实考量、注意事项或不确定性；出现负面/疲惫/沮丧/严肃情绪时直接如实反映；**不限制句长**。
+2. **`HumanLM` 阶段 1 潜状态推理 `System Prompt`（无括号、无论文名）**：
+   - 英文原文见 [`config.json`](config.json) 的 `prompts.humanlm_state_system` 与 [`run_ca3.py`](run_ca3.py) 中的 `LATENT_STATE_SYSTEM_CA3`。
+   - **中文对照**：沿 4 层面 6 维度推理目标说话人内部潜状态（`belief, goal, value, stance, emotion, communication_style`），强制将 `emotion` 默认设为 `neutral / matter-of-fact / analytical / reserved`，绝不设为 `joy / happy / excited / optimistic / enthusiastic`。
 
 ---
 
