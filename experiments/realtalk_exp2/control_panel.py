@@ -34,8 +34,8 @@ from run_experiment_from_config import DEFAULT_PROMPTS, DEFAULT_PROMPTS_ZH, load
 
 
 def _make_prompts(pbank: dict[str, str], mode: str) -> dict[str, str]:
-    sys_key = {"orig": "gen_system_orig", "ca": "gen_system_ca", "a1n": "gen_system_a1n"}[mode]
-    hlm_key = "humanlm_state_system_ca" if mode == "ca" else "humanlm_state_system_orig"
+    sys_key = {"orig": "gen_system_orig", "ca": "gen_system_ca", "ca3": "gen_system_ca3", "a1n": "gen_system_a1n"}[mode]
+    hlm_key = {"ca": "humanlm_state_system_ca", "ca3": "humanlm_state_system_ca3"}.get(mode, "humanlm_state_system_orig")
     return {
         "gen_system_prompt": pbank[sys_key],
         "gen_user_template": pbank["gen_user_template"],
@@ -102,6 +102,23 @@ def _build_presets(pbank: dict[str, str]) -> dict[str, dict[str, Any]]:
             "ids_preset": "stratified150",
             "mask_self_turns": False,
             "prompts": _make_prompts(pbank, "ca"),
+        },
+        "ca3_519": {
+            **base,
+            "run_name": "ca3_k111_t08_519",
+            "methods": ["memory", "rag", "phf", "aum", "humanlm"],
+            "ids_preset": "all519",
+            "temperature": 0.8,
+            "top_p": 0.9,
+            "state_temperature": 0.0,
+            "rag_topk": 1,
+            "aum_budget": 1,
+            "phf_topk": 1,
+            "memory_max_items": 3,
+            "memory_max_style": 1,
+            "mask_self_turns": False,
+            "run_judge": False,
+            "prompts": _make_prompts(pbank, "ca3"),
         },
         "a1n_150": {
             **base,
@@ -266,6 +283,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
         <button class="preset" onclick="loadPreset('orig_150')">Orig 标准 150</button>
         <button class="preset" onclick="loadPreset('orig_519')">Orig 标准 519</button>
         <button class="preset" onclick="loadPreset('ca_150')">CA 去积极偏置 150</button>
+        <button class="preset" onclick="loadPreset('ca3_519')">CA3 不限句长 519 (无Judge)</button>
         <button class="preset" onclick="loadPreset('a1n_150')">A1N 掩码+中性 150</button>
       </div>
       <div class="hint">调完后直接点下方 <b>「导出 JSON」</b> 或 <b>「Dry-Run 保存配置」</b> 发给助手去远程服务器跑。</div>

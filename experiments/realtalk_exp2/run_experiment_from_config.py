@@ -56,6 +56,17 @@ DEFAULT_PROMPTS: dict[str, str] = {
         "- Express clear positive sentiment or joy ONLY when the immediate turn AND the speaker's user model provide explicit, unmistakable evidence that the speaker would genuinely express joy here; otherwise stay neutral, dry, understated, or match any negative/serious/uncertain affect present.\n"
         "Output only the message, not the speaker name."
     ),
+    "gen_system_ca3": (
+        "You are {speaker}. Continue the conversation.\n"
+        "Stay true to {speaker}'s perspective as shown in the user model and conversation history.\n"
+        "STRICT VALENCE & AFFECT CALIBRATION (NO LENGTH LIMIT):\n"
+        "- Adopt a strictly neutral, objective, analytical, matter-of-fact, slightly detached or reserved tone by default.\n"
+        "- Do NOT default to positive sentiment, optimism, warmth, praise, encouragement, or cheerful validation.\n"
+        "- Avoid exclamation marks (!), emojis, laughter (\"haha\", \"lol\"), upbeat adjectives (\"great\", \"awesome\", \"nice\", \"good\", \"amazing\", \"wonderful\", \"happy\", \"glad\", \"excited\", \"love\"), and reassuring/optimistic closings (\"good luck\", \"hope it goes well\", \"sounds good\", \"proud of you\", \"you got this\").\n"
+        "- Do NOT mirror the partner's positive sentiment or enthusiasm; instead respond by noting factual details, practical considerations, caveats, follow-up observations, or realistic uncertainties in a neutral or understated tone.\n"
+        "- Reflect negative, tired, frustrated, uncertain, or serious sentiment directly when present.\n"
+        "Output only the message, not the speaker name."
+    ),
     "gen_system_a1n": (
         "You are {speaker}. Continue the conversation.\n"
         "Adopt a plain, neutral, matter-of-fact default tone without default cheerfulness, exclamation marks, or upbeat politeness.\n"
@@ -93,6 +104,20 @@ DEFAULT_PROMPTS: dict[str, str] = {
         "4. Linguistic Aspect: communication_style\n"
         "Ground every dimension in the speaker's historical anchor and the visible conversation history.\n"
         "IMPORTANT: Do NOT default the `emotion` field to joy, happiness, or enthusiasm; treat neutral, calm, or understated as the default unless explicit positive or negative affect is clearly evidenced in both the immediate turn and the speaker's historical anchor.\n"
+        "Return ONLY a valid JSON object with keys: belief, goal, value, stance, emotion, communication_style."
+    ),
+    "humanlm_state_system_ca3": (
+        "Before generating a response as the target speaker, infer the target speaker's current internal latent state\n"
+        "along six dimensions across four aspects:\n"
+        "1. Cognitive Aspect: belief, goal\n"
+        "2. Normative Aspect: value, stance\n"
+        "3. Affective Aspect: emotion\n"
+        "4. Linguistic Aspect: communication_style\n"
+        "Ground every dimension in the speaker's historical anchor and the visible conversation history.\n"
+        "STRICT AFFECT & STANCE CALIBRATION:\n"
+        "- Default `emotion` to \"neutral\", \"matter-of-fact\", \"analytical\", or \"reserved\".\n"
+        "- Never set `emotion` to \"joy\", \"happy\", \"excited\", \"optimistic\", or \"enthusiastic\".\n"
+        "- Prefer neutral, cautious, skeptical, tired, or negative affect whenever grounded in the turn.\n"
         "Return ONLY a valid JSON object with keys: belief, goal, value, stance, emotion, communication_style."
     ),
     "humanlm_state_user": (
@@ -169,6 +194,17 @@ DEFAULT_PROMPTS_ZH: dict[str, str] = {
         "- 仅当当前这一轮对话与用户画像同时给出明确、无可置疑的证据表明 {speaker} 此刻确实开心/积极时，才表达积极或喜悦情绪；否则保持中性、平淡、克制，或如实匹配负面/严肃/不确定情绪。\n"
         "请保持与对话相同的语言（英文）自然回复，仅输出消息正文，不要输出说话人名字。"
     ),
+    "gen_system_ca3": (
+        "你是 {speaker}，请继续这段对话。\n"
+        "保持用户模型和对话历史中展现的 {speaker} 的视角。\n"
+        "【严格效价与情感校准（不限句长）】：\n"
+        "- 默认采用严格中性、客观、分析性、就事论事、略带疏离或克制的语气；\n"
+        "- 不要默认输出积极情感、乐观、热情、夸赞、鼓励或欢快的附和认同；\n"
+        "- 避免感叹号（!）、表情、笑声（haha/lol）、积极形容词（great/awesome/nice/good/amazing/happy/glad/excited/love）及乐观安抚收尾（good luck/hope it goes well/sounds good/proud of you）；\n"
+        "- 不要镜像附和对方的积极情绪或热情，改为中性客观地关注事实细节、现实考量、注意事项或不确定性；\n"
+        "- 出现负面、疲惫、沮丧、不确定或严肃情绪时直接如实反映。\n"
+        "请保持与对话相同的语言（英文）输出，仅输出消息正文，不要输出说话人名字。"
+    ),
     "gen_system_a1n": (
         "你现在扮演 {speaker}，继续这段对话。\n"
         "默认采用平实、中性、就事论事的语气，不要默认欢快、不要滥用感叹号或客套热情。\n"
@@ -202,6 +238,18 @@ DEFAULT_PROMPTS_ZH: dict[str, str] = {
         "4. 语言层：communication_style\n"
         "【重要约束】：不要默认把 emotion 字段判成 joy / happy / excited；除非当前轮次与历史锚点同时给出明确证据，否则默认判为 neutral / calm / understated。\n"
         "仅返回一个合法 JSON 对象，键名必须为：belief, goal, value, stance, emotion, communication_style。"
+    ),
+    "humanlm_state_system_ca3": (
+        "在以目标说话人身份生成回复前，先结合历史锚点与可见对话历史，沿 4 个层面 6 个维度推理当前内部潜状态：\n"
+        "1. 认知层：belief, goal\n"
+        "2. 规范层：value, stance\n"
+        "3. 情感层：emotion\n"
+        "4. 语言层：communication_style\n"
+        "【严格情感与立场校准】：\n"
+        "- 将 emotion 默认设为 neutral、matter-of-fact、analytical 或 reserved；\n"
+        "- 绝不把 emotion 设为 joy、happy、excited、optimistic 或 enthusiastic；\n"
+        "- 有依据时优先选用中性、谨慎、怀疑、疲惫或负面情绪。\n"
+        "仅返回包含这 6 个键的合法 JSON 对象。"
     ),
     "humanlm_state_user": (
         "目标说话人：{speaker}\n\n"
@@ -477,7 +525,7 @@ def run_generation_stage(cfg: dict[str, Any], work_dir: Path, ids: list[str], re
                         hdr = f"RETRIEVED RELEVANT HISTORICAL EXCHANGES FOR {spk}"
                         blk = "\n".join(f"{k}. {c['text']}" for k, c in enumerate(loaded_profiles["rag"][rid][:rag_topk], 1))
                     elif m == "phf":
-                        hdr = f"HIERARCHICAL USER MODEL FOR {spk} (Practice-Habitus-Field)"
+                        hdr = f"HIERARCHICAL USER MODEL FOR {spk}"
                         p = loaded_profiles["phf"][spk]["profile"]
                         blk = json.dumps(
                             {"practice": p.get("practice"), "habitus": p.get("habitus"), "field": p.get("field")},
@@ -485,8 +533,9 @@ def run_generation_stage(cfg: dict[str, Any], work_dir: Path, ids: list[str], re
                             indent=2,
                         )
                     elif m == "aum":
-                        hdr = f"ATOMIC USER MODEL FOR {spk} (Selected Fields Across 5 Layers)"
-                        blk = json.dumps(loaded_profiles["aum"][rid][:aum_budget], ensure_ascii=False, indent=2)
+                        hdr = f"SELECTED USER PROFILE FIELDS FOR {spk}"
+                        cands = sorted(loaded_profiles["aum"][rid], key=lambda x: float(x.get("score", 0.0)), reverse=True)
+                        blk = json.dumps(cands[:aum_budget], ensure_ascii=False, indent=2)
                     elif m == "humanlm":
                         anchor_blk = json.dumps(loaded_profiles["humanlm"][spk]["profile"], ensure_ascii=False, indent=2)
                         st_res = backend.chat(
@@ -498,13 +547,13 @@ def run_generation_stage(cfg: dict[str, Any], work_dir: Path, ids: list[str], re
                                 current_session=point["target_session"],
                             ),
                             temperature=state_temp,
-                            top_p=top_p,
+                            top_p=0.1 if state_temp == 0.0 else top_p,
                             max_tokens=state_max_tokens,
                             enable_thinking=enable_thinking,
                         )
                         st_obj = parse_json_obj(st_res.content)
                         extra["latent_state"] = st_obj
-                        hdr = f"SPEAKER ANCHOR & INFERRED 6-DIMENSION LATENT STATE FOR {spk} (HumanLM)"
+                        hdr = f"SPEAKER ANCHOR & INFERRED 6-DIMENSION LATENT STATE FOR {spk}"
                         blk = json.dumps(
                             {"anchor": loaded_profiles["humanlm"][spk]["profile"], "latent_state": st_obj},
                             ensure_ascii=False,
