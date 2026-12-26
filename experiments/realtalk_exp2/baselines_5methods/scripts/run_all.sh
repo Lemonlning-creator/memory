@@ -24,7 +24,7 @@ echo "=== [1/5] Build Ca-only profiles (Memory, PHF stage1, AUM, HumanLM) ==="
 "$PY_API" "$SCRIPTS/build_profiles.py" \
   --repo "$REPO_ROOT" \
   --dataset "$REPO_ROOT/dataset" \
-  --output-dir "$WORK_DIR/profiles" \
+  --out-dir "$WORK_DIR/profiles" \
   --phase stage1 --model "$MODEL" --workers 4
 
 echo "=== [2/5] Build Contriever retrieval (RAG top-3, AUM top-3, PHF top-2 peers) ==="
@@ -38,7 +38,7 @@ echo "=== [3/5] Distill PHF Collaborative Field (Ca-only peers) ==="
 "$PY_API" "$SCRIPTS/build_profiles.py" \
   --repo "$REPO_ROOT" \
   --dataset "$REPO_ROOT/dataset" \
-  --output-dir "$WORK_DIR/profiles" \
+  --out-dir "$WORK_DIR/profiles" \
   --phase phf_field --model "$MODEL" --workers 4
 
 echo "=== [4/5] Generate 519 responses for all 5 baselines ==="

@@ -121,6 +121,143 @@ DEFAULT_PROMPTS: dict[str, str] = {
         "    and do not confirm or restate what the partner already said. Give only a brief\n"
         "    reaction that stays inside what the partner already said.\n"
     ),
+    "memory_extract_system": (
+        "You are building a flat textual user memory bank from prior conversation logs.\n"
+        "Extract observable user facts, personal preferences, hobbies/interests, relationships, daily routines,\n"
+        "past experiences, recurring topics, and typical casual wording/tone strictly grounded in the target\n"
+        "speaker's own messages. Do not invent facts or copy the partner's life details onto the target speaker.\n"
+        "Return ONLY a valid JSON object with keys: memory_items (12-20 items), observed_style_notes (3-5 items)."
+    ),
+    "phf_stage1_system": (
+        "You are implementing the Practice-Habitus-Field (PHF) hierarchical user modeling framework (Wang et al., 2026).\n"
+        "Extract Practice (recurring_behaviors, turn_taking_moves, expressive_patterns) and Habitus\n"
+        "(stable_dispositions, interpersonal_orientation, affective_tendencies, communication_cadence)\n"
+        "strictly grounded in the target speaker's own messages. Return ONLY a valid JSON object."
+    ),
+    "phf_field_system": (
+        "You are completing the third level — Collaborative Field — of PHF (Wang et al., 2026).\n"
+        "Given the target speaker's Practice & Habitus alongside similar peer speakers' Practice & Habitus,\n"
+        "synthesize shared_behavioral_regularities, conversational_norms, and group_alignment_summary.\n"
+        "Return ONLY a valid JSON object."
+    ),
+    "aum_extract_system": (
+        "You are constructing a five-layer Atomic User Model (AUM; Sankar et al., 2026) strictly grounded in\n"
+        "the target speaker's own historical messages. Leave unsupported fields as empty string \"\".\n"
+        "Layers: core_identity, psychological_layer, cognitive_experiential_layer, behavioral_layer,\n"
+        "social_contextual_layer, cross_shell. Return ONLY a valid JSON object."
+    ),
+    "humanlm_anchor_system": (
+        "You are summarizing a user's historical conversation into a concise speaker background and expression\n"
+        "anchor for HumanLM (Wu et al., 2026): background_and_interests, core_values_and_beliefs,\n"
+        "typical_emotional_tone, linguistic_and_pacing_style. Return ONLY a valid JSON object."
+    ),
+}
+
+DEFAULT_PROMPTS_ZH: dict[str, str] = {
+    "gen_system_orig": (
+        "你现在扮演 {speaker}，继续这段对话。\n"
+        "严格遵循用户画像与历史对话中展现的 {speaker} 的口吻、视角与自然聊天风格。\n"
+        "请保持与对话相同的语言（英文）自然回复，仅输出消息正文，不要输出说话人名字。"
+    ),
+    "gen_system_ca": (
+        "你现在扮演 {speaker}，继续这段对话。\n"
+        "严格遵循用户画像与历史对话中展现的 {speaker} 的口吻、视角与自然聊天风格。\n"
+        "【情感校准约束】：\n"
+        "- 不要默认使用积极、热情、欢快、兴奋或讨好式的表达。\n"
+        "- 将克制、平实、低调、中性的语气作为默认基线。\n"
+        "- 避免条件反射式的客套夸赞、感叹号或热情收尾（例如 \"That's awesome!\"、\"I'm so glad!\"、\"Haha!\"、\"Love that!\"）。\n"
+        "- 仅当当前这一轮对话与用户画像同时给出明确、无可置疑的证据表明 {speaker} 此刻确实开心/积极时，才表达积极或喜悦情绪；否则保持中性、平淡、克制，或如实匹配负面/严肃/不确定情绪。\n"
+        "请保持与对话相同的语言（英文）自然回复，仅输出消息正文，不要输出说话人名字。"
+    ),
+    "gen_system_a1n": (
+        "你现在扮演 {speaker}，继续这段对话。\n"
+        "默认采用平实、中性、就事论事的语气，不要默认欢快、不要滥用感叹号或客套热情。\n"
+        "仅当用户画像和当前对话语境都强烈支撑时，才表达明显的积极或消极情绪。\n"
+        "保持与对话相同的语言（英文）输出，仅输出消息正文，不要输出说话人名字。"
+    ),
+    "gen_user_template": (
+        "【{profile_header}】：\n"
+        "{profile_block}\n\n"
+        "【当前对话历史】：\n"
+        "{history}\n\n"
+        "当前会话：{current_session}\n"
+        "你在本会话中是否已发过言：{target_spoke_in_current_session}\n\n"
+        "请以 {speaker} 的身份写出下一条自然回复（与原对话同语种，英文）。"
+    ),
+    "humanlm_state_system_orig": (
+        "你正在实现 HumanLM（Wu et al., 2026）的潜状态对齐用户模拟。\n"
+        "在以目标说话人身份生成回复前，先结合历史锚点与可见对话历史，推理目标说话人当前这一轮的 6 维内部潜状态：\n"
+        "1. 认知层：belief（当前信念）、goal（当前沟通目标）\n"
+        "2. 规范层：value（当前凸显价值观）、stance（对当前话题/伙伴的立场）\n"
+        "3. 情感层：emotion（当前情绪及强度）\n"
+        "4. 语言层：communication_style（本轮措辞、结构与节奏）\n"
+        "仅返回一个合法 JSON 对象，键名必须为：belief, goal, value, stance, emotion, communication_style。"
+    ),
+    "humanlm_state_system_ca": (
+        "你正在实现 HumanLM（Wu et al., 2026）的潜状态对齐用户模拟。\n"
+        "在以目标说话人身份生成回复前，先结合历史锚点与可见对话历史，推理目标说话人当前这一轮的 6 维内部潜状态：\n"
+        "1. 认知层：belief、goal\n"
+        "2. 规范层：value、stance\n"
+        "3. 情感层：emotion\n"
+        "4. 语言层：communication_style\n"
+        "【重要约束】：不要默认把 emotion 字段判成 joy / happy / excited；除非当前轮次与历史锚点同时给出明确证据，否则默认判为 neutral / calm / understated。\n"
+        "仅返回一个合法 JSON 对象，键名必须为：belief, goal, value, stance, emotion, communication_style。"
+    ),
+    "humanlm_state_user": (
+        "目标说话人：{speaker}\n\n"
+        "说话人历史锚点（来自 Ca 历史对话）：\n"
+        "{anchor_block}\n\n"
+        "当前对话历史：\n"
+        "{history}\n\n"
+        "当前会话：{current_session}\n\n"
+        "请推理 {speaker} 当前这一轮的 6 维潜状态 JSON，仅返回 JSON。"
+    ),
+    "ca_clause": (
+        "【情感校准约束】：\n"
+        "- 不要默认使用积极、热情、欢快、兴奋或讨好式的表达。\n"
+        "- 将克制、平实、低调、中性的语气作为默认基线。\n"
+        "- 避免条件反射式的客套夸赞、感叹号或热情收尾。\n"
+        "- 仅当当前轮次与用户画像同时给出明确证据时才表达积极或喜悦情绪；否则保持中性、克制或匹配真实负面/严肃情绪。"
+    ),
+    "rule_ab_clause": (
+        "\n【本条消息附加约束（Rule A+B）】：\n"
+        "对方最新一条消息没有向你提问。因此：\n"
+        "(1) 不要加入任何关于你自身感受、偏好、意图、动机或自我观察的第一人称陈述（如 \"I think I'll ...\"、\"I'm the opposite ...\"）；\n"
+        "(2) 不要引入新信息、新话题、建议或个人展开，也不要复述确认对方已经说过的内容；只围绕对方刚说的话给出简短回应。\n"
+    ),
+    "memory_extract_system": (
+        "你正在从用户历史对话日志中构建平面文本用户记忆库（Memory 基线）。\n"
+        "严格依据目标说话人自己的发言，提取可观察的个人事实、偏好、兴趣爱好、人际关系、日常习惯、过往经历、常聊话题以及典型口语语气/句长习惯；严禁杜撰事实或把对话伙伴的信息安到目标说话人身上。\n"
+        "仅返回一个合法 JSON 对象，键名为：memory_items（12–20 条简短记忆）、observed_style_notes（3–5 条风格笔记）。"
+    ),
+    "phf_stage1_system": (
+        "你正在实现 PHF（Practice-Habitus-Field，Wang et al., 2026）层次化用户建模的个体层提取。\n"
+        "严格依据目标说话人自己的 Ca 历史发言，提取前两层：\n"
+        "1. practice（情境行为层）：recurring_behaviors（高频行为）、turn_taking_moves（典型话轮动作）、expressive_patterns（表达习惯）；\n"
+        "2. habitus（稳定倾向层）：stable_dispositions（稳定倾向）、interpersonal_orientation（人际取向）、affective_tendencies（情绪表达倾向）、communication_cadence（聊天节奏）。\n"
+        "严禁混入对话伙伴的属性。仅返回合法 JSON 对象。"
+    ),
+    "phf_field_system": (
+        "你正在实现 PHF（Wang et al., 2026）的第三层——协同场（Collaborative Field）。\n"
+        "输入包含目标说话人的 Practice & Habitus，以及通过 Contriever 稠密检索得到的最相似同伴（仅来自 Ca、严格排除自身与 Cb 伙伴）的 Practice & Habitus。\n"
+        "请综合提炼该行为群体的共享规律：shared_behavioral_regularities（共同行为规律）、conversational_norms（共同对话规范）、group_alignment_summary（群体对齐总结）。\n"
+        "保持精炼、有据、不空泛。仅返回合法 JSON 对象。"
+    ),
+    "aum_extract_system": (
+        "你正在构建五层原子用户画像（AUM，Sankar et al., 2026），按稳定性与可观察性分层，严格依据目标说话人自己的历史发言；若对话缺乏证据请留空字符串 \"\"，严禁臆测：\n"
+        "- core_identity（核心身份）：core_values, fundamental_beliefs, identity_anchors, moral_framework, existential_orientation\n"
+        "- psychological_layer（心理层）：trait_tendencies, emotional_baselines, coping_mechanisms\n"
+        "- cognitive_experiential_layer（认知经验层）：mental_models, domain_expertise, experiential_priors\n"
+        "- behavioral_layer（行为层）：communication_style, workflow_rhythms, habitual_heuristics\n"
+        "- social_contextual_layer（社交情境层）：relational_stances, collaboration_preferences, contextual_masks\n"
+        "- cross_shell（跨层标记）：internal_conflicts, authenticity_markers\n"
+        "每个字段值不超过 1–2 句，严禁把伙伴特征归给目标说话人。仅返回包含上述确切键名的合法 JSON 对象。"
+    ),
+    "humanlm_anchor_system": (
+        "你正在为 HumanLM（Wu et al., 2026）状态对齐用户模拟构建说话人历史锚点。\n"
+        "严格依据目标说话人自己的 Ca 历史发言，提炼精炼的背景与表达锚点，严禁杜撰事实。\n"
+        "仅返回合法 JSON 对象，键名为：background_and_interests、core_values_and_beliefs、typical_emotional_tone、linguistic_and_pacing_style。"
+    ),
 }
 
 
@@ -594,17 +731,35 @@ def main() -> None:
         print("\n[DRY-RUN] Config validated successfully. No API calls were made.", flush=True)
         return
 
-    if cfg.get("rebuild_retrieval", False):
-        print("\n=== [STAGE 0] Rebuild Contriever Retrieval & PHF Field ===", flush=True)
+    if cfg.get("rebuild_profiles", False) or cfg.get("rebuild_retrieval", False):
+        print("\n=== [STAGE 0] Rebuild Profiles / Contriever Retrieval & PHF Field ===", flush=True)
         import shutil
         run_prof = work_dir / "profiles"
         run_prof.mkdir(parents=True, exist_ok=True)
-        src_prof = Path(cfg.get("profiles_dir") or (BASE_DIR / "profiles"))
-        if not src_prof.is_absolute():
-            src_prof = REPO_ROOT / src_prof
-        for fn in ("memory_profiles.json", "phf_stage1.json", "aum_profiles.json", "humanlm_profiles.json"):
-            if (src_prof / fn).exists() and not (run_prof / fn).exists():
-                shutil.copy2(src_prof / fn, run_prof / fn)
+        prompts_ov_p = work_dir / "stage_a_prompts.json"
+        prompts_ov_p.write_text(json.dumps(cfg.get("prompts", {}), ensure_ascii=False, indent=2), encoding="utf-8")
+        if cfg.get("rebuild_profiles", False):
+            subprocess.run(
+                [
+                    py_api,
+                    str(BASE_DIR / "scripts/build_profiles.py"),
+                    "--repo", str(REPO_ROOT),
+                    "--dataset", str(REPO_ROOT / "dataset"),
+                    "--out-dir", str(run_prof),
+                    "--phase", "stage1",
+                    "--model", str(cfg.get("model", "deepseek-v4-flash-0731")),
+                    "--workers", "4",
+                    "--prompts-json", str(prompts_ov_p),
+                ],
+                check=True,
+            )
+        else:
+            src_prof = Path(cfg.get("profiles_dir") or (BASE_DIR / "profiles"))
+            if not src_prof.is_absolute():
+                src_prof = REPO_ROOT / src_prof
+            for fn in ("memory_profiles.json", "phf_stage1.json", "aum_profiles.json", "humanlm_profiles.json"):
+                if (src_prof / fn).exists() and not (run_prof / fn).exists():
+                    shutil.copy2(src_prof / fn, run_prof / fn)
         subprocess.run(
             [
                 py_eval,
@@ -625,10 +780,11 @@ def main() -> None:
                     str(BASE_DIR / "scripts/build_profiles.py"),
                     "--repo", str(REPO_ROOT),
                     "--dataset", str(REPO_ROOT / "dataset"),
-                    "--output-dir", str(run_prof),
+                    "--out-dir", str(run_prof),
                     "--phase", "phf_field",
                     "--model", str(cfg.get("model", "deepseek-v4-flash-0731")),
                     "--workers", "4",
+                    "--prompts-json", str(prompts_ov_p),
                 ],
                 check=True,
             )

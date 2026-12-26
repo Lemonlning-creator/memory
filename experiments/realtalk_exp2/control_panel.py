@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
 """Zero-dependency Web Control Panel for REALTALK Table 2 Experiments.
 
-Controls hyperparameters, context disclosure knobs, editable system/user prompts,
-pipeline stages, live run logs, and 8-metric result comparison tables.
+Controls hyperparameters, retrieval top-k, context disclosure knobs,
+ALL Stage-B (online generation/state) AND Stage-A (intermediate profile extraction)
+prompts in Chinese (default) or English, live run logs, and 8-metric result tables.
 
 Usage:
   python experiments/realtalk_exp2/control_panel.py --port 8765
-  # On a remote server, forward locally via:
-  #   ssh -L 8765:127.0.0.1:8765 <user>@<server>
-  # Then open http://127.0.0.1:8765 in your browser.
 """
 
 from __future__ import annotations
@@ -16,7 +14,6 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import signal
 import subprocess
 import sys
 import threading
@@ -33,14 +30,29 @@ WORK_RUNS_DIR = EXP_DIR / "work_runs"
 RUNNER_SCRIPT = EXP_DIR / "run_experiment_from_config.py"
 
 sys.path.insert(0, str(EXP_DIR))
-from run_experiment_from_config import DEFAULT_PROMPTS, load_dotenv_file  # noqa: E402
+from run_experiment_from_config import DEFAULT_PROMPTS, DEFAULT_PROMPTS_ZH, load_dotenv_file  # noqa: E402
 
 
-PRESETS: dict[str, dict[str, Any]] = {
-    "orig_150": {
-        "run_name": "orig_150_pilot",
-        "methods": ["memory", "rag", "phf", "aum", "humanlm", "ours_bare"],
-        "ids_preset": "stratified150",
+def _make_prompts(pbank: dict[str, str], mode: str) -> dict[str, str]:
+    sys_key = {"orig": "gen_system_orig", "ca": "gen_system_ca", "a1n": "gen_system_a1n"}[mode]
+    hlm_key = "humanlm_state_system_ca" if mode == "ca" else "humanlm_state_system_orig"
+    return {
+        "gen_system_prompt": pbank[sys_key],
+        "gen_user_template": pbank["gen_user_template"],
+        "humanlm_state_system": pbank[hlm_key],
+        "humanlm_state_user": pbank["humanlm_state_user"],
+        "ours_v9ab_extra_system": pbank["ca_clause"] if mode == "ca" else "",
+        "rule_ab_clause": pbank["rule_ab_clause"],
+        "memory_extract_system": pbank["memory_extract_system"],
+        "phf_stage1_system": pbank["phf_stage1_system"],
+        "phf_field_system": pbank["phf_field_system"],
+        "aum_extract_system": pbank["aum_extract_system"],
+        "humanlm_anchor_system": pbank["humanlm_anchor_system"],
+    }
+
+
+def _build_presets(pbank: dict[str, str]) -> dict[str, dict[str, Any]]:
+    base = {
         "limit": 0,
         "model": "deepseek-v4-flash-0731",
         "temperature": 0.6,
@@ -52,131 +64,57 @@ PRESETS: dict[str, dict[str, Any]] = {
         "workers": 10,
         "judge_model": "gpt-4o-mini-2024-07-18",
         "judge_workers": 12,
-        "mask_self_turns": False,
-        "max_cb_turns": 0,
         "rag_topk": 3,
         "aum_budget": 3,
         "phf_topk": 2,
+        "rebuild_profiles": False,
         "rebuild_retrieval": False,
+        "max_cb_turns": 0,
         "apply_rule_ab": True,
         "run_gen": True,
         "run_local5": True,
         "run_judge": True,
         "run_summary": True,
-        "prompts": {
-            "gen_system_prompt": DEFAULT_PROMPTS["gen_system_orig"],
-            "gen_user_template": DEFAULT_PROMPTS["gen_user_template"],
-            "humanlm_state_system": DEFAULT_PROMPTS["humanlm_state_system_orig"],
-            "humanlm_state_user": DEFAULT_PROMPTS["humanlm_state_user"],
-            "ours_v9ab_extra_system": "",
-            "rule_ab_clause": DEFAULT_PROMPTS["rule_ab_clause"],
+    }
+    return {
+        "orig_150": {
+            **base,
+            "run_name": "orig_150_pilot",
+            "methods": ["memory", "rag", "phf", "aum", "humanlm", "ours_bare"],
+            "ids_preset": "stratified150",
+            "mask_self_turns": False,
+            "prompts": _make_prompts(pbank, "orig"),
         },
-    },
-    "orig_519": {
-        "run_name": "orig_full519",
-        "methods": ["memory", "rag", "phf", "aum", "humanlm"],
-        "ids_preset": "all519",
-        "limit": 0,
-        "model": "deepseek-v4-flash-0731",
-        "temperature": 0.6,
-        "top_p": 0.9,
-        "max_tokens": 300,
-        "enable_thinking": False,
-        "state_temperature": 0.2,
-        "state_max_tokens": 450,
-        "workers": 10,
-        "judge_model": "gpt-4o-mini-2024-07-18",
-        "judge_workers": 12,
-        "mask_self_turns": False,
-        "max_cb_turns": 0,
-        "rag_topk": 3,
-        "aum_budget": 3,
-        "phf_topk": 2,
-        "rebuild_retrieval": False,
-        "apply_rule_ab": True,
-        "run_gen": True,
-        "run_local5": True,
-        "run_judge": True,
-        "run_summary": True,
-        "prompts": {
-            "gen_system_prompt": DEFAULT_PROMPTS["gen_system_orig"],
-            "gen_user_template": DEFAULT_PROMPTS["gen_user_template"],
-            "humanlm_state_system": DEFAULT_PROMPTS["humanlm_state_system_orig"],
-            "humanlm_state_user": DEFAULT_PROMPTS["humanlm_state_user"],
-            "ours_v9ab_extra_system": "",
-            "rule_ab_clause": DEFAULT_PROMPTS["rule_ab_clause"],
+        "orig_519": {
+            **base,
+            "run_name": "orig_full519",
+            "methods": ["memory", "rag", "phf", "aum", "humanlm"],
+            "ids_preset": "all519",
+            "mask_self_turns": False,
+            "prompts": _make_prompts(pbank, "orig"),
         },
-    },
-    "ca_150": {
-        "run_name": "ca_150_analysis",
-        "methods": ["memory", "rag", "phf", "aum", "humanlm", "ours_bare", "ours_v9ab"],
-        "ids_preset": "stratified150",
-        "limit": 0,
-        "model": "deepseek-v4-flash-0731",
-        "temperature": 0.6,
-        "top_p": 0.9,
-        "max_tokens": 300,
-        "enable_thinking": False,
-        "state_temperature": 0.2,
-        "state_max_tokens": 450,
-        "workers": 10,
-        "judge_model": "gpt-4o-mini-2024-07-18",
-        "judge_workers": 12,
-        "mask_self_turns": False,
-        "max_cb_turns": 0,
-        "rag_topk": 3,
-        "aum_budget": 3,
-        "phf_topk": 2,
-        "rebuild_retrieval": False,
-        "apply_rule_ab": True,
-        "run_gen": True,
-        "run_local5": True,
-        "run_judge": True,
-        "run_summary": True,
-        "prompts": {
-            "gen_system_prompt": DEFAULT_PROMPTS["gen_system_ca"],
-            "gen_user_template": DEFAULT_PROMPTS["gen_user_template"],
-            "humanlm_state_system": DEFAULT_PROMPTS["humanlm_state_system_ca"],
-            "humanlm_state_user": DEFAULT_PROMPTS["humanlm_state_user"],
-            "ours_v9ab_extra_system": DEFAULT_PROMPTS["ca_clause"],
-            "rule_ab_clause": DEFAULT_PROMPTS["rule_ab_clause"],
+        "ca_150": {
+            **base,
+            "run_name": "ca_150_analysis",
+            "methods": ["memory", "rag", "phf", "aum", "humanlm", "ours_bare", "ours_v9ab"],
+            "ids_preset": "stratified150",
+            "mask_self_turns": False,
+            "prompts": _make_prompts(pbank, "ca"),
         },
-    },
-    "a1n_150": {
-        "run_name": "a1n_150_stress",
-        "methods": ["memory", "rag", "phf", "aum", "humanlm", "ours_bare"],
-        "ids_preset": "stratified150",
-        "limit": 0,
-        "model": "deepseek-v4-flash-0731",
-        "temperature": 0.6,
-        "top_p": 0.9,
-        "max_tokens": 300,
-        "enable_thinking": False,
-        "state_temperature": 0.2,
-        "state_max_tokens": 450,
-        "workers": 10,
-        "judge_model": "gpt-4o-mini-2024-07-18",
-        "judge_workers": 12,
-        "mask_self_turns": True,
-        "max_cb_turns": 0,
-        "rag_topk": 3,
-        "aum_budget": 3,
-        "phf_topk": 2,
-        "rebuild_retrieval": False,
-        "apply_rule_ab": True,
-        "run_gen": True,
-        "run_local5": True,
-        "run_judge": True,
-        "run_summary": True,
-        "prompts": {
-            "gen_system_prompt": DEFAULT_PROMPTS["gen_system_a1n"],
-            "gen_user_template": DEFAULT_PROMPTS["gen_user_template"],
-            "humanlm_state_system": DEFAULT_PROMPTS["humanlm_state_system_orig"],
-            "humanlm_state_user": DEFAULT_PROMPTS["humanlm_state_user"],
-            "ours_v9ab_extra_system": "",
-            "rule_ab_clause": DEFAULT_PROMPTS["rule_ab_clause"],
+        "a1n_150": {
+            **base,
+            "run_name": "a1n_150_stress",
+            "methods": ["memory", "rag", "phf", "aum", "humanlm", "ours_bare"],
+            "ids_preset": "stratified150",
+            "mask_self_turns": True,
+            "prompts": _make_prompts(pbank, "a1n"),
         },
-    },
+    }
+
+
+PRESETS_BY_LANG = {
+    "zh": _build_presets(DEFAULT_PROMPTS_ZH),
+    "en": _build_presets(DEFAULT_PROMPTS),
 }
 
 
@@ -264,7 +202,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>REALTALK Exp2 实验控制台</title>
+<title>REALTALK Exp2 实验控制台（中英文提示词 + 全方法中间步）</title>
 <style>
   :root { --bg:#0f172a; --card:#1e293b; --line:#334155; --fg:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --err:#ef4444; }
   * { box-sizing: border-box; }
@@ -274,26 +212,31 @@ HTML_PAGE = r"""<!DOCTYPE html>
   .badge { padding:3px 9px; border-radius:999px; font-size:12px; background:#1e293b; border:1px solid var(--line); }
   .badge.ok { border-color:var(--ok); color:#86efac; }
   .badge.miss { border-color:var(--warn); color:#fde68a; }
-  .wrap { max-width:1420px; margin:0 auto; padding:16px; display:grid; grid-template-columns: 420px 1fr; gap:16px; }
+  .wrap { max-width:1460px; margin:0 auto; padding:16px; display:grid; grid-template-columns: 420px 1fr; gap:16px; }
   @media (max-width: 980px) { .wrap { grid-template-columns: 1fr; } }
   .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:14px; }
-  .card h2 { margin:0 0 10px 0; font-size:14px; color:var(--accent); text-transform:uppercase; letter-spacing:.4px; }
+  .card h2 { margin:0 0 10px 0; font-size:14px; color:var(--accent); letter-spacing:.3px; }
   .row { display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:9px; }
   .row3 { display:grid; grid-template-columns: 1fr 1fr 1fr; gap:8px; margin-bottom:9px; }
   label { display:block; font-size:12px; color:var(--muted); margin-bottom:3px; }
   input[type=text], input[type=number], select, textarea {
     width:100%; background:#0f172a; color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:7px 9px; font-size:13px;
   }
-  textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; line-height:1.45; resize:vertical; }
+  textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; line-height:1.5; resize:vertical; }
   .checks { display:flex; flex-wrap:wrap; gap:10px; margin:6px 0 10px 0; }
   .checks label { display:flex; align-items:center; gap:5px; color:var(--fg); font-size:13px; cursor:pointer; }
   .btns { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
-  button { border:1px solid var(--line); background:#0f172a; color:var(--fg); padding:7px 13px; border-radius:6px; cursor:pointer; font-size:13px; font-weight:500; }
+  button { border:1px solid var(--line); background:#0f172a; color:var(--fg); padding:7px 12px; border-radius:6px; cursor:pointer; font-size:13px; font-weight:500; }
   button:hover { border-color:var(--accent); }
   button.primary { background:#0284c7; border-color:#38bdf8; color:#fff; }
+  button.active { background:#0369a1; border-color:#38bdf8; color:#fff; }
   button.danger { background:#991b1b; border-color:#ef4444; color:#fff; }
   button.preset { font-size:12px; padding:5px 10px; }
-  pre.log { background:#020617; border:1px solid var(--line); border-radius:8px; padding:10px; height:280px; overflow:auto; font-size:12px; line-height:1.45; color:#cbd5e1; white-space:pre-wrap; }
+  .tabs { display:flex; gap:8px; margin-bottom:12px; border-bottom:1px solid var(--line); padding-bottom:8px; }
+  .tabpane { display:none; }
+  .tabpane.show { display:block; }
+  .note { background:#0b1220; border-left:3px solid var(--accent); padding:8px 10px; border-radius:4px; font-size:12px; color:#cbd5e1; margin-bottom:10px; line-height:1.5; }
+  pre.log { background:#020617; border:1px solid var(--line); border-radius:8px; padding:10px; height:210px; overflow:auto; font-size:12px; line-height:1.45; color:#cbd5e1; white-space:pre-wrap; }
   table { width:100%; border-collapse:collapse; font-size:12.5px; }
   th, td { border-bottom:1px solid var(--line); padding:6px 7px; text-align:right; }
   th:first-child, td:first-child { text-align:left; font-weight:600; }
@@ -303,11 +246,13 @@ HTML_PAGE = r"""<!DOCTYPE html>
 </head>
 <body>
 <header>
-  <h1>REALTALK Exp2 实验控制台（超参 + 提示词 + 评测流水线）</h1>
+  <h1>REALTALK Exp2 调参控制台（支持中文提示词 &amp; 全方法中间步）</h1>
   <div style="display:flex;gap:8px;align-items:center;">
+    <button id="btnZh" class="preset active" onclick="setLang('zh')">中文提示词</button>
+    <button id="btnEn" class="preset" onclick="setLang('en')">英文原版提示词</button>
     <span id="envOurs" class="badge">OURS KEY: ...</span>
     <span id="envJudge" class="badge">JUDGE KEY: ...</span>
-    <span id="runState" class="badge">空闲</span>
+    <span id="runState" class="badge">待命</span>
   </div>
 </header>
 
@@ -321,13 +266,13 @@ HTML_PAGE = r"""<!DOCTYPE html>
         <button class="preset" onclick="loadPreset('ca_150')">CA 去积极偏置 150</button>
         <button class="preset" onclick="loadPreset('a1n_150')">A1N 掩码+中性 150</button>
       </div>
-      <div class="hint">点预设会一次性填充超参与提示词，之后可自由微调任何字段。</div>
+      <div class="hint">调完后直接点下方 <b>「导出 JSON」</b> 或 <b>「Dry-Run 保存配置」</b> 发给助手去远程服务器跑。</div>
     </div>
 
     <div class="card">
       <h2>2. 实验范围与阶段</h2>
       <div style="margin-bottom:9px;">
-        <label>实验名称 (run_name，产物写入 work_runs/&lt;run_name&gt;/)</label>
+        <label>实验名称 (run_name)</label>
         <input id="run_name" type="text" value="custom_pilot" />
       </div>
       <label>参与方法 (Methods)</label>
@@ -363,7 +308,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
     </div>
 
     <div class="card">
-      <h2>3. 模型与超参数</h2>
+      <h2>3. 模型、检索 top-k 与超参数</h2>
       <div class="row">
         <div><label>生成模型 (model)</label><input id="model" type="text" value="deepseek-v4-flash-0731" /></div>
         <div><label>Judge 模型 (judge_model)</label><input id="judge_model" type="text" value="gpt-4o-mini-2024-07-18" /></div>
@@ -374,72 +319,116 @@ HTML_PAGE = r"""<!DOCTYPE html>
         <div><label>max_tokens</label><input id="max_tokens" type="number" min="16" max="2048" value="300" /></div>
       </div>
       <div class="row3">
-        <div><label>潜状态 temp</label><input id="state_temperature" type="number" step="0.05" min="0" max="2" value="0.2" /></div>
-        <div><label>生成并发 workers</label><input id="workers" type="number" min="1" max="32" value="10" /></div>
-        <div><label>Judge 并发</label><input id="judge_workers" type="number" min="1" max="32" value="12" /></div>
-      </div>
-      <div class="row3">
         <div><label>RAG top-k</label><input id="rag_topk" type="number" min="1" max="20" value="3" /></div>
         <div><label>AUM top-k</label><input id="aum_budget" type="number" min="1" max="20" value="3" /></div>
         <div><label>PHF 邻居 top-k</label><input id="phf_topk" type="number" min="1" max="8" value="2" /></div>
       </div>
+      <div class="row3">
+        <div><label>潜状态 temp</label><input id="state_temperature" type="number" step="0.05" min="0" max="2" value="0.2" /></div>
+        <div><label>生成并发 workers</label><input id="workers" type="number" min="1" max="32" value="10" /></div>
+        <div><label>Judge 并发</label><input id="judge_workers" type="number" min="1" max="32" value="12" /></div>
+      </div>
       <div class="row">
         <div><label>Cb 最大历史轮数 (0=全保留)</label><input id="max_cb_turns" type="number" min="0" value="0" /></div>
-        <div><label>Python (评测环境 py_eval)</label><input id="py_eval" type="text" placeholder="留空则用当前 Python" /></div>
+        <div><label>评测 Python (py_eval，留空默认)</label><input id="py_eval" type="text" placeholder="交给服务器自动选" /></div>
       </div>
       <div class="checks">
-        <label><input id="rebuild_retrieval" type="checkbox" />按上方 top-k 重建 Contriever 检索与 PHF Field</label>
-        <label><input id="mask_self_turns" type="checkbox" />A1 遮蔽目标说话人历史 (mask_self_turns)</label>
+        <label><input id="rebuild_profiles" type="checkbox" />按阶段 A 提示词重建用户画像</label>
+        <label><input id="rebuild_retrieval" type="checkbox" />按上方 top-k 重建检索与 PHF Field</label>
+        <label><input id="mask_self_turns" type="checkbox" />A1 遮蔽目标说话人历史</label>
         <label><input id="apply_rule_ab" type="checkbox" checked />ours_v9ab 启用 Rule A+B</label>
         <label><input id="enable_thinking" type="checkbox" />enable_thinking</label>
       </div>
       <div class="btns">
-        <button onclick="triggerRun(true)">Dry-Run 校验配置</button>
-        <button class="primary" onclick="triggerRun(false)">开始运行</button>
-        <button class="danger" onclick="stopRun()">停止任务</button>
-        <button onclick="downloadConfig()">导出 JSON</button>
+        <button class="primary" onclick="downloadConfig()">导出 JSON（发给助手跑）</button>
+        <button onclick="triggerRun(true)">Dry-Run 保存配置</button>
+        <button onclick="triggerRun(false)">本机直接运行</button>
+        <button class="danger" onclick="stopRun()">停止</button>
       </div>
     </div>
   </div>
 
   <div>
     <div class="card">
-      <h2>4. 提示词编辑器（所有变量均会实时生效并随 run_config.json 存档）</h2>
-      <div style="margin-bottom:10px;">
-        <label>统一生成 System Prompt (<code>{speaker}</code>)</label>
-        <textarea id="gen_system_prompt" rows="6"></textarea>
+      <h2>4. 全流程提示词编辑器（覆盖阶段 A 前置/中间画像提取 + 阶段 B 在线生成）</h2>
+      <div class="tabs">
+        <button id="tabBtnB" class="preset active" onclick="switchTab('B')">阶段 B：在线生成与推理提示词（5 项）</button>
+        <button id="tabBtnA" class="preset" onclick="switchTab('A')">阶段 A：各方法前置/中间画像提取提示词（5 项）</button>
       </div>
-      <div style="margin-bottom:10px;">
-        <label>统一生成 User Template (<code>{profile_header} {profile_block} {history} {current_session} {target_spoke_in_current_session} {speaker}</code>)</label>
-        <textarea id="gen_user_template" rows="6"></textarea>
-      </div>
-      <div class="row">
-        <div>
-          <label>HumanLM 阶段 1 潜状态推理 System Prompt</label>
-          <textarea id="humanlm_state_system" rows="6"></textarea>
+
+      <div id="tabPaneB" class="tabpane show">
+        <div class="note">
+          <b>调用链说明：</b><code>Memory / RAG / PHF / AUM / Ours-bare</code> 在线回复只有 1 步（共用下方「统一生成系统提示词 + 用户模板」）；
+          <b>HumanLM</b> 在线有 2 步（先走「HumanLM 6 维潜状态推理」再生成）；<b>Ours (V9+AB)</b> 复用 V9 冻结规划后走 Actor + Rule A+B。
+        </div>
+        <div style="margin-bottom:10px;">
+          <label>① 统一生成 System Prompt（Memory / RAG / PHF / AUM / HumanLM / Ours-bare 共用，变量：<code>{speaker}</code>）</label>
+          <textarea id="gen_system_prompt" rows="6"></textarea>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label>② 统一生成 User Template（变量：<code>{profile_header} {profile_block} {history} {current_session} {target_spoke_in_current_session} {speaker}</code>）</label>
+          <textarea id="gen_user_template" rows="5"></textarea>
+        </div>
+        <div class="row">
+          <div>
+            <label>③ HumanLM 在线中间步：6 维潜状态推理 System Prompt</label>
+            <textarea id="humanlm_state_system" rows="6"></textarea>
+          </div>
+          <div>
+            <label>④ Ours (V9+AB) 追加 System 约束（如 CA 约束，留空即原版）</label>
+            <textarea id="ours_v9ab_extra_system" rows="6"></textarea>
+          </div>
         </div>
         <div>
-          <label>Ours (V9+AB) 追加 System 约束（如 CA 约束，留空即原版）</label>
-          <textarea id="ours_v9ab_extra_system" rows="6"></textarea>
+          <label>⑤ Ours (V9+AB) Rule A+B 条件约束原文</label>
+          <textarea id="rule_ab_clause" rows="4"></textarea>
         </div>
       </div>
-      <div>
-        <label>Ours (V9+AB) Rule A+B 条件约束原文</label>
-        <textarea id="rule_ab_clause" rows="4"></textarea>
+
+      <div id="tabPaneA" class="tabpane">
+        <div class="note">
+          <b>为什么之前没看到它们？</b>这 5 个是各方法从 Ca 前 3 轮提取用户画像的<b>前置/中间提示词</b>（平时复用已缓存的画像 JSON，所以不会每次重跑）。
+          如果你改了这里任意一项，请勾选左侧 <b>「按阶段 A 提示词重建用户画像」</b>，服务端就会按你修改后的提示词重新提取画像再跑！
+          （注：<code>RAG</code> 直接用 Contriever 稠密检索原始 Ca 对话，没有画像提取提示词。）
+        </div>
+        <div class="row">
+          <div>
+            <label>① Memory：Ca 事实与风格记忆提取 System Prompt</label>
+            <textarea id="memory_extract_system" rows="5"></textarea>
+          </div>
+          <div>
+            <label>② HumanLM 阶段 0：说话人历史锚点提取 System Prompt</label>
+            <textarea id="humanlm_anchor_system" rows="5"></textarea>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>③ PHF 阶段 1：个体层 Practice + Habitus 提取 System Prompt</label>
+            <textarea id="phf_stage1_system" rows="6"></textarea>
+          </div>
+          <div>
+            <label>④ PHF 阶段 2（中间步）：协同场 Field 提炼 System Prompt（输入含 top-2 同伴画像）</label>
+            <textarea id="phf_field_system" rows="6"></textarea>
+          </div>
+        </div>
+        <div>
+          <label>⑤ AUM：五层原子用户画像 + Cross-Shell 提取 System Prompt</label>
+          <textarea id="aum_extract_system" rows="6"></textarea>
+        </div>
       </div>
     </div>
 
     <div class="card">
-      <h2>5. 实时运行日志</h2>
-      <pre id="logBox" class="log">等待启动...</pre>
+      <h2>5. 校验 / 运行日志</h2>
+      <pre id="logBox" class="log">等待操作...（建议调完直接点「导出 JSON」或「Dry-Run 保存配置」发给助手去远程服务器跑）</pre>
     </div>
 
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <h2 style="margin:0;">6. 实验结果对比表（8 项官方指标）</h2>
+        <h2 style="margin:0;">6. 已完成结果表（8 项官方指标）</h2>
         <div style="display:flex;gap:8px;align-items:center;">
           <select id="runSelect" style="width:220px;" onchange="loadSummary(this.value)"></select>
-          <button onclick="refreshRuns()">刷新列表</button>
+          <button onclick="refreshRuns()">刷新</button>
         </div>
       </div>
       <div style="overflow:auto;">
@@ -449,7 +438,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
               <th>Method</th><th>Lex↑</th><th>Sem↑</th><th>Refl↑</th><th>Grnd↑</th><th>Sent↑</th><th>Emo↑</th><th>Int↓</th><th>Emp↓</th><th>n</th><th>字数</th><th>pos%</th><th>joy%</th>
             </tr>
           </thead>
-          <tbody><tr><td colspan="13" style="text-align:center;color:#94a3b8;">暂无已完成的 work_runs 汇总</td></tr></tbody>
+          <tbody><tr><td colspan="13" style="text-align:center;color:#94a3b8;">暂无本地 work_runs 汇总</td></tr></tbody>
         </table>
       </div>
     </div>
@@ -457,28 +446,46 @@ HTML_PAGE = r"""<!DOCTYPE html>
 </div>
 
 <script>
-let PRESETS = {};
+let PRESETS_BY_LANG = {};
+let CUR_LANG = 'zh';
+let CUR_PRESET = 'orig_150';
+
+function switchTab(which) {
+  document.getElementById('tabPaneB').className = 'tabpane' + (which === 'B' ? ' show' : '');
+  document.getElementById('tabPaneA').className = 'tabpane' + (which === 'A' ? ' show' : '');
+  document.getElementById('tabBtnB').className = 'preset' + (which === 'B' ? ' active' : '');
+  document.getElementById('tabBtnA').className = 'preset' + (which === 'A' ? ' active' : '');
+}
+
+function setLang(lang) {
+  CUR_LANG = lang;
+  document.getElementById('btnZh').className = 'preset' + (lang === 'zh' ? ' active' : '');
+  document.getElementById('btnEn').className = 'preset' + (lang === 'en' ? ' active' : '');
+  loadPreset(CUR_PRESET);
+}
+
 async function init() {
   const r = await fetch('/api/init');
   const d = await r.json();
-  PRESETS = d.presets;
+  PRESETS_BY_LANG = d.presets_by_lang;
   const o = document.getElementById('envOurs');
   const j = document.getElementById('envJudge');
-  o.textContent = 'OURS KEY: ' + (d.env.ours ? '已配置' : '缺失(.env)');
+  o.textContent = 'OURS KEY: ' + (d.env.ours ? '已配置' : '远程服务器已配');
   o.className = 'badge ' + (d.env.ours ? 'ok' : 'miss');
-  j.textContent = 'JUDGE KEY: ' + (d.env.judge ? '已配置' : '缺失(.env)');
+  j.textContent = 'JUDGE KEY: ' + (d.env.judge ? '已配置' : '远程服务器已配');
   j.className = 'badge ' + (d.env.judge ? 'ok' : 'miss');
   if (d.default_py_eval) document.getElementById('py_eval').value = d.default_py_eval;
-  loadPreset('ca_150');
+  loadPreset('orig_150');
   refreshRuns();
   pollStatus();
   setInterval(pollStatus, 2500);
 }
 
 function loadPreset(key) {
-  const p = PRESETS[key];
+  CUR_PRESET = key;
+  const p = (PRESETS_BY_LANG[CUR_LANG] || {})[key];
   if (!p) return;
-  document.getElementById('run_name').value = p.run_name;
+  document.getElementById('run_name').value = p.run_name + '_' + CUR_LANG;
   document.querySelectorAll('#methodChecks input').forEach(cb => cb.checked = p.methods.includes(cb.value));
   document.getElementById('ids_preset').value = p.ids_preset;
   document.getElementById('limit').value = p.limit;
@@ -494,6 +501,7 @@ function loadPreset(key) {
   document.getElementById('rag_topk').value = p.rag_topk ?? 3;
   document.getElementById('aum_budget').value = p.aum_budget ?? 3;
   document.getElementById('phf_topk').value = p.phf_topk ?? 2;
+  document.getElementById('rebuild_profiles').checked = !!p.rebuild_profiles;
   document.getElementById('rebuild_retrieval').checked = !!p.rebuild_retrieval;
   document.getElementById('mask_self_turns').checked = p.mask_self_turns;
   document.getElementById('apply_rule_ab').checked = p.apply_rule_ab;
@@ -502,17 +510,25 @@ function loadPreset(key) {
   document.getElementById('run_local5').checked = p.run_local5;
   document.getElementById('run_judge').checked = p.run_judge;
   document.getElementById('run_summary').checked = p.run_summary;
-  document.getElementById('gen_system_prompt').value = p.prompts.gen_system_prompt;
-  document.getElementById('gen_user_template').value = p.prompts.gen_user_template;
-  document.getElementById('humanlm_state_system').value = p.prompts.humanlm_state_system;
-  document.getElementById('ours_v9ab_extra_system').value = p.prompts.ours_v9ab_extra_system;
-  document.getElementById('rule_ab_clause').value = p.prompts.rule_ab_clause;
+  const pr = p.prompts;
+  document.getElementById('gen_system_prompt').value = pr.gen_system_prompt;
+  document.getElementById('gen_user_template').value = pr.gen_user_template;
+  document.getElementById('humanlm_state_system').value = pr.humanlm_state_system;
+  document.getElementById('ours_v9ab_extra_system').value = pr.ours_v9ab_extra_system;
+  document.getElementById('rule_ab_clause').value = pr.rule_ab_clause;
+  document.getElementById('memory_extract_system').value = pr.memory_extract_system;
+  document.getElementById('phf_stage1_system').value = pr.phf_stage1_system;
+  document.getElementById('phf_field_system').value = pr.phf_field_system;
+  document.getElementById('aum_extract_system').value = pr.aum_extract_system;
+  document.getElementById('humanlm_anchor_system').value = pr.humanlm_anchor_system;
 }
 
 function collectConfig() {
   const methods = Array.from(document.querySelectorAll('#methodChecks input:checked')).map(cb => cb.value);
+  const curP = (PRESETS_BY_LANG[CUR_LANG] || {}).orig_150;
   return {
     run_name: document.getElementById('run_name').value.trim() || 'custom_run',
+    prompt_lang: CUR_LANG,
     methods,
     ids_preset: document.getElementById('ids_preset').value,
     limit: parseInt(document.getElementById('limit').value || '0', 10),
@@ -529,6 +545,7 @@ function collectConfig() {
     rag_topk: parseInt(document.getElementById('rag_topk').value || '3', 10),
     aum_budget: parseInt(document.getElementById('aum_budget').value || '3', 10),
     phf_topk: parseInt(document.getElementById('phf_topk').value || '2', 10),
+    rebuild_profiles: document.getElementById('rebuild_profiles').checked,
     rebuild_retrieval: document.getElementById('rebuild_retrieval').checked,
     mask_self_turns: document.getElementById('mask_self_turns').checked,
     apply_rule_ab: document.getElementById('apply_rule_ab').checked,
@@ -542,9 +559,14 @@ function collectConfig() {
       gen_system_prompt: document.getElementById('gen_system_prompt').value,
       gen_user_template: document.getElementById('gen_user_template').value,
       humanlm_state_system: document.getElementById('humanlm_state_system').value,
-      humanlm_state_user: PRESETS.orig_150.prompts.humanlm_state_user,
+      humanlm_state_user: curP ? curP.prompts.humanlm_state_user : '',
       ours_v9ab_extra_system: document.getElementById('ours_v9ab_extra_system').value,
-      rule_ab_clause: document.getElementById('rule_ab_clause').value
+      rule_ab_clause: document.getElementById('rule_ab_clause').value,
+      memory_extract_system: document.getElementById('memory_extract_system').value,
+      phf_stage1_system: document.getElementById('phf_stage1_system').value,
+      phf_field_system: document.getElementById('phf_field_system').value,
+      aum_extract_system: document.getElementById('aum_extract_system').value,
+      humanlm_anchor_system: document.getElementById('humanlm_anchor_system').value
     }
   };
 }
@@ -585,7 +607,7 @@ async function pollStatus() {
     st.textContent = `运行中: ${d.run_name} (${d.elapsed_sec}s)`;
     st.className = 'badge ok';
   } else if (d.run_name) {
-    st.textContent = `已结束: ${d.run_name} (RC=${d.exit_code})`;
+    st.textContent = `已保存/结束: ${d.run_name} (RC=${d.exit_code})`;
     st.className = 'badge ' + (d.exit_code === 0 ? 'ok' : 'miss');
   }
   if (d.log) {
@@ -665,7 +687,7 @@ class Handler(BaseHTTPRequestHandler):
             load_dotenv_file(EXP_DIR / ".env")
             self._send_json(
                 {
-                    "presets": PRESETS,
+                    "presets_by_lang": PRESETS_BY_LANG,
                     "env": {
                         "ours": bool(os.environ.get("REALTALK_OURS_API_KEY")),
                         "judge": bool(os.environ.get("REALTALK_JUDGE_API_KEY")),

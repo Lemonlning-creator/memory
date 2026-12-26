@@ -249,7 +249,15 @@ def main() -> None:
     ap.add_argument("--model", default="deepseek-v4-flash-0731")
     ap.add_argument("--phase", choices=("stage1", "phf_field"), default="stage1")
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--prompts-json", type=Path, default=None)
     args = ap.parse_args()
+
+    ov = json.loads(args.prompts_json.read_text(encoding="utf-8")) if (args.prompts_json and args.prompts_json.exists()) else {}
+    mem_sys = ov.get("memory_extract_system") or MEMORY_SYSTEM
+    phf1_sys = ov.get("phf_stage1_system") or PHF_STAGE1_SYSTEM
+    phf2_sys = ov.get("phf_field_system") or PHF_FIELD_SYSTEM
+    aum_sys = ov.get("aum_extract_system") or AUM_SYSTEM
+    hlm_sys = ov.get("humanlm_anchor_system") or HUMANLM_ANCHOR_SYSTEM
 
     sys.path.insert(0, str(args.repo))
     ours = importlib.import_module("src.experiments.realtalk_ours")
@@ -260,10 +268,10 @@ def main() -> None:
 
     if args.phase == "stage1":
         specs = [
-            ("memory_profiles.json", MEMORY_SYSTEM, MEMORY_USER, 1000),
-            ("phf_stage1.json", PHF_STAGE1_SYSTEM, PHF_STAGE1_USER, 1000),
-            ("aum_profiles.json", AUM_SYSTEM, AUM_USER, 1400),
-            ("humanlm_profiles.json", HUMANLM_ANCHOR_SYSTEM, HUMANLM_ANCHOR_USER, 800),
+            ("memory_profiles.json", mem_sys, MEMORY_USER, 1000),
+            ("phf_stage1.json", phf1_sys, PHF_STAGE1_USER, 1000),
+            ("aum_profiles.json", aum_sys, AUM_USER, 1400),
+            ("humanlm_profiles.json", hlm_sys, HUMANLM_ANCHOR_USER, 800),
         ]
         for fname, sys_p, usr_t, max_tok in specs:
             out_path = args.out_dir / fname
@@ -312,7 +320,7 @@ def main() -> None:
                 target_ph=json.dumps(s1[spk]["profile"], ensure_ascii=False, indent=2),
                 peer_phs=json.dumps(peer_blob, ensure_ascii=False, indent=2),
             )
-            field_obj = chat_json(backend, PHF_FIELD_SYSTEM, usr, max_tokens=800)
+            field_obj = chat_json(backend, phf2_sys, usr, max_tokens=800)
             full_profile = {
                 "practice": s1[spk]["profile"].get("practice", {}),
                 "habitus": s1[spk]["profile"].get("habitus", {}),
